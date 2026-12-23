@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raditya Virza — AI & Automation Builder</title>
+  <meta name="description" content="Raditya Virza — AI & Automation Builder in Jabodetabek, Indonesia. Building practical AI tools, data pipelines, and web apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.06), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    nav { display: flex; gap: 20px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--text); }
+
+    .hero { margin-bottom: 56px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--text);
+      color: #090d16;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    section { margin-bottom: 52px; }
+    .section-title {
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    .focus-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .focus-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .focus-item strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+    .focus-item span {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">~/raditya-virza</div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#focus">Focus</a>
+        <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:radityavirza2629@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Open to AI Hackathons &amp; Builder Collaborations • Jabodetabek, ID
+      </div>
+      <h1>Building practical AI tools &amp; automation workflows.</h1>
+      <p>
+        I'm <strong>Raditya Virza</strong>, an independent AI &amp; automation builder based in Jabodetabek, Indonesia.
+        I design lightweight, zero-ops software systems for event &amp; market intelligence, export trade workflows, and web applications.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">View GitHub Profile →</a>
+        <a class="btn btn-secondary" href="mailto:radityavirza2629@gmail.com">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">// Selected Projects</div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Seminar Radar AI</h3>
+            <span class="badge">Python • Gemini</span>
+          </div>
+          <p>
+            Automated AI curation pipeline that monitors Luma, Meetup, AllEvents, and News RSS for offline Jabodetabek seminars
+            across AI, Fintech/IDX, and Export Business, scores relevance via Gemini 2.5 Flash, and delivers deduplicated HTML digests to Gmail twice daily.
+          </p>
+          <div class="tags">
+            <span class="tag">Python 3.12</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">SMTP HTML</span>
+          </div>
+          <a class="card-link" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Repository →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Parking Management Web App</h3>
+            <span class="badge">JavaScript</span>
+          </div>
+          <p>
+            Web-based parking tracking and management project built in JavaScript to handle vehicle entry/exit workflows and clean UI state.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Web App</span>
+          </div>
+          <a class="card-link" href="https://github.com/RadityaVirzaA/project_parkir" target="_blank" rel="noopener">Inspect Repository →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="section-title">// Core Focus &amp; Interests</div>
+      <div class="focus-list">
+        <div class="focus-item">
+          <strong>AI &amp; LLM Automation</strong>
+          <span>Structured data extraction, smart filtering, and scheduled zero-server pipelines using Gemini API &amp; Python.</span>
+        </div>
+        <div class="focus-item">
+          <strong>Fintech &amp; Market Intelligence</strong>
+          <span>Tracking capital market events (IDX), financial data, and automated alerting systems.</span>
+        </div>
+        <div class="focus-item">
+          <strong>Business &amp; Export Tooling</strong>
+          <span>Practical digital workflows for B2B outreach, trade data lookup, and lean operations.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Raditya Virza • Jabodetabek, Indonesia</span>
+      <div>
+        <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:radityavirza2629@gmail.com">radityavirza2629@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
