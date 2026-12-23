@@ -3,348 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raditya Virza — AI & Automation Builder</title>
-  <meta name="description" content="Raditya Virza — AI & Automation Builder in Jabodetabek, Indonesia. Building practical AI tools, data pipelines, and web apps." />
+  <title>Raditya Virza</title>
+  <meta name="description" content="Raditya Virza — AI tools, Indonesian export trade utilities, and market intelligence dashboards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-hover: #172033;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.12);
+      --canvas: #faf9f5;
+      --surface: #f3f1e9;
+      --surface-hover: #eae7dc;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --muted: #6e6d68;
+      --line: #dedcd1;
+      --line-strong: #c2c0b6;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #141413; color: #faf9f5; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
-                  radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.06), transparent 35%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 880px;
+
+    .wrap {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 48px 20px 80px;
+      padding: 40px 22px 84px;
     }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
       gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 52px;
     }
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      font-size: 0.95rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
+    .name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
     nav { display: flex; gap: 20px; }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.15s;
+      transition: color 150ms ease;
     }
-    nav a:hover { color: var(--text); }
+    nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
-    .hero { margin-bottom: 56px; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+    /* Editorial Intro */
+    .intro { margin-bottom: 56px; }
+    .statement {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 24ch;
       margin-bottom: 18px;
     }
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 650px;
-      margin-bottom: 28px;
+    .statement strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92em;
+      letter-spacing: -0.025em;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .bio {
+      font-size: 0.96rem;
+      color: var(--body);
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--text);
-      color: #090d16;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent); }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: var(--ink); color: var(--canvas); }
+    .btn-dark:hover { background: #2c2c29; }
+    .btn-oat { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .btn-oat:hover { background: var(--surface-hover); border-color: var(--line-strong); }
 
-    section { margin-bottom: 52px; }
-    .section-title {
-      font-size: 0.8rem;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 18px;
+    /* Projects — Editorial Index List (no cookie-cutter card grid) */
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-
-    .grid {
+    .project-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 52px;
+    }
+    .project-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr auto;
+      gap: 14px 24px;
+      align-items: start;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color 0.2s, background 0.2s;
+    @media (max-width: 600px) {
+      .project-row { grid-template-columns: 1fr; }
     }
-    .card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: var(--surface-hover);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .card h3 {
+    .p-title {
       font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
     }
-    .badge {
-      font-size: 0.72rem;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
+    .p-desc {
+      font-size: 0.9rem;
+      color: var(--body);
+      max-width: 56ch;
+      margin-bottom: 10px;
     }
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .tag {
+    .p-stack {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-    }
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .card-link:hover { text-decoration: underline; }
-
-    .focus-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .focus-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .focus-item strong {
-      display: block;
-      font-size: 0.96rem;
-      margin-bottom: 6px;
-    }
-    .focus-item span {
-      font-size: 0.87rem;
       color: var(--muted);
     }
+    .p-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .link-pill {
+      padding: 7px 13px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
+    }
+    .link-pill:hover { background: var(--surface-hover); border-color: var(--ink); }
+    .link-pill:active { transform: scale(0.97); }
+    .link-muted {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 4px;
+    }
+    .link-muted:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Short Stack / Info Strip */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 580px) { .meta-grid { grid-template-columns: 1fr; } }
+    .meta-k { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .meta-v { font-size: 0.88rem; color: var(--ink); }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-size: 0.86rem;
     }
-    footer a { color: var(--text); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="brand">~/raditya-virza</div>
+      <div class="name">Raditya Virza</div>
       <nav>
-        <a href="#projects">Projects</a>
-        <a href="#focus">Focus</a>
+        <a href="#work">Work</a>
         <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:radityavirza2629@gmail.com">Contact</a>
+        <a href="mailto:radityavirza2629@gmail.com">Email</a>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        Open to AI Hackathons &amp; Builder Collaborations • Jabodetabek, ID
-      </div>
-      <h1>Building practical AI tools &amp; automation workflows.</h1>
-      <p>
-        I'm <strong>Raditya Virza</strong>, an independent AI &amp; automation builder based in Jabodetabek, Indonesia.
-        I design lightweight, zero-ops software systems for event &amp; market intelligence, export trade workflows, and web applications.
+    <section class="intro">
+      <h1 class="statement">
+        <strong>Builder in Jabodetabek</strong> shipping small, useful tools for Indonesian trade, markets, and AI workflows.
+      </h1>
+      <p class="bio">
+        I build zero-server Python pipelines and browser utilities that cut manual work—from export pricing and HS lookup to daily IDX macro briefs.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">View GitHub Profile →</a>
-        <a class="btn btn-secondary" href="mailto:radityavirza2629@gmail.com">Get in Touch</a>
+      <div class="actions">
+        <a class="btn btn-dark" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-oat" href="mailto:radityavirza2629@gmail.com">Contact</a>
       </div>
     </section>
 
-    <section id="projects">
-      <div class="section-title">// Selected Projects</div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <h3>IDX Macro &amp; Commodity Brief</h3>
-            <span class="badge">Python • Live</span>
+    <section id="work">
+      <h2>Selected Work</h2>
+      <div class="project-list">
+        <article class="project-row">
+          <div>
+            <h3 class="p-title">Export Copilot ID</h3>
+            <p class="p-desc">Calculate EXW/FOB/CFR/CIF margins with live FX shock tests, search 5,613 HS 2022 codes, and export printable PDF proforma quotations.</p>
+            <div class="p-stack">JavaScript · Live FX API · HS 2022 · Print PDF</div>
           </div>
-          <p>
-            Automated Indonesia Macro, Global Commodities (Gold, Oil, Copper, Coffee, USD/IDR) &amp; Multi-Sector IDX Intelligence Dashboard
-            with 30-day SVG sparklines, live headlines, and Gemini 2.5 Flash daily synthesis refreshed on weekdays via GitHub Actions.
-          </p>
-          <div class="tags">
-            <span class="tag">Python 3.12</span>
-            <span class="tag">Gemini 2.5 Flash</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">SVG Charts</span>
-          </div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;">
-            <a class="card-link" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Live Dashboard →</a>
-            <a class="card-link" style="color:var(--muted);" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">GitHub Repo</a>
+          <div class="p-links">
+            <a class="link-pill" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Open App</a>
+            <a class="link-muted" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Export Copilot ID</h3>
-            <span class="badge">Trade • Live</span>
+        <article class="project-row">
+          <div>
+            <h3 class="p-title">IDX Macro &amp; Commodity Brief</h3>
+            <p class="p-desc">Daily snapshot of IHSG, USD/IDR, global commodities, and multi-sector IDX equities with sector rotation bars and slide-in stock analytics.</p>
+            <div class="p-stack">Python · Gemini 2.5 Flash · GitHub Actions · SVG</div>
           </div>
-          <p>
-            Interactive Indonesian export trade desk featuring live FX rates (USD/EUR/AED/SGD/JPY → IDR),
-            Incoterms 2020 (EXW/FOB/CFR/CIF) margin &amp; FX shock simulator, 1-click buyer quotation generator, HS Code lookup, and B2B red-flag screener.
-          </p>
-          <div class="tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">Live FX API</span>
-            <span class="tag">Incoterms 2020</span>
-            <span class="tag">HS Codes</span>
-          </div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;">
-            <a class="card-link" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Live Web App →</a>
-            <a class="card-link" style="color:var(--muted);" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">GitHub Repo</a>
+          <div class="p-links">
+            <a class="link-pill" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open App</a>
+            <a class="link-muted" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Seminar Radar AI</h3>
-            <span class="badge">AI Pipeline</span>
+        <article class="project-row">
+          <div>
+            <h3 class="p-title">Seminar Radar AI</h3>
+            <p class="p-desc">Twice-daily Python + Gemini pipeline that tracks offline tech, fintech/IDX, and export events in Jabodetabek and sends deduplicated digests to Gmail.</p>
+            <div class="p-stack">Python · Gemini API · GitHub Actions · SMTP</div>
           </div>
-          <p>
-            Automated AI curation pipeline monitoring Luma, Meetup, AllEvents, and News RSS for offline Jabodetabek seminars
-            across AI, Fintech/IDX, and Export Business, scoring relevance via Gemini 2.5 Flash and sending deduplicated HTML digests to Gmail twice daily.
-          </p>
-          <div class="tags">
-            <span class="tag">Python 3.12</span>
-            <span class="tag">Gemini API</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">SMTP HTML</span>
+          <div class="p-links">
+            <a class="link-pill" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">View Repo</a>
           </div>
-          <a class="card-link" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Repository →</a>
         </article>
       </div>
     </section>
 
-    <section id="focus">
-      <div class="section-title">// Core Focus &amp; Interests</div>
-      <div class="focus-list">
-        <div class="focus-item">
-          <strong>AI &amp; LLM Automation</strong>
-          <span>Structured data extraction, smart filtering, and scheduled zero-server pipelines using Gemini API &amp; Python.</span>
-        </div>
-        <div class="focus-item">
-          <strong>Fintech &amp; Market Intelligence</strong>
-          <span>Tracking capital market events (IDX), financial data, and automated alerting systems.</span>
-        </div>
-        <div class="focus-item">
-          <strong>Business &amp; Export Tooling</strong>
-          <span>Practical digital workflows for B2B outreach, trade data lookup, and lean operations.</span>
-        </div>
+    <div class="meta-grid">
+      <div>
+        <div class="meta-k">Core Stack</div>
+        <div class="meta-v">Python, JavaScript, HTML/CSS, Gemini API, GitHub Actions</div>
       </div>
-    </section>
+      <div>
+        <div class="meta-k">Location &amp; Interests</div>
+        <div class="meta-v">Depok / Jakarta · Applied AI, IDX Markets, Export Trade</div>
+      </div>
+    </div>
 
     <footer>
-      <span>© 2026 Raditya Virza • Jabodetabek, Indonesia</span>
-      <div>
-        <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="mailto:radityavirza2629@gmail.com">radityavirza2629@gmail.com</a>
-      </div>
+      <span>Raditya Virza · Jabodetabek, Indonesia</span>
+      <span><a href="mailto:radityavirza2629@gmail.com">radityavirza2629@gmail.com</a></span>
     </footer>
   </div>
 </body>
