@@ -1,75 +1,65 @@
-// Studio-Editorial Portfolio: Pointer spotlight, Case Study drawer, Live Export/IDX/Radar sandboxes, Theme & ⌘K
+// Builder Workbench Controller: 5-Room App Navigation (Keys 1-5, Hash, Dock, ⌘K) + Live Interactive Tools
 
-const CASE_STUDIES = {
-  export: {
-    tag: "EXPORT TRADE · WEB APP",
-    title: "Export Copilot ID",
-    live: "https://radityavirzaa.github.io/export-copilot-id/",
-    repo: "https://github.com/RadityaVirzaA/export-copilot-id",
-    problem: "Small Indonesian exporters quote FOB/CIF prices in messy spreadsheets, miscalculate FX shifts, and waste hours hunting 6-digit HS codes and mandatory LARTAS documents.",
-    architecture: [
-      "Zero-backend static web app hosted on GitHub Pages for instant load on mobile & desktop.",
-      "Live spot FX rates (USD, EUR, AED, SGD, JPY → IDR) fetched from open.er-api.com with offline fallback.",
-      "Bundled 5,613 official HS 2022 6-digit codes (~646 KB JSON) with Indonesian-to-English alias search and chapter-level export document rules.",
-      "Dedicated @media print layout turns live quote inputs into a clean Proforma Quotation PDF with one click.",
-    ],
-    decision: "Kept everything client-side with vanilla JS so exporters can run sensitive margin simulations privately without logins or server costs.",
-  },
-  idx: {
-    tag: "FINTECH & MARKETS · DATA PIPELINE",
-    title: "IDX Macro & Commodity Brief",
-    live: "https://radityavirzaa.github.io/idx-macro-brief/",
-    repo: "https://github.com/RadityaVirzaA/idx-macro-brief",
-    problem: "Most retail stock tools show isolated tickers without connecting global commodities (Gold, Oil, Copper, Coffee) and USD/IDR directly to multi-sector Indonesian equities.",
-    architecture: [
-      "Python pipeline (fetch_market.py) pulls 30-day historical closes from Yahoo Finance v8 Chart API + live Indonesian headlines via Google News RSS.",
-      "GitHub Actions cron refreshes data/market_data.json automatically every weekday at 17:30 WIB (post-IDX close).",
-      "Gemini 2.5 Flash synthesizes daily regime & commodity-to-IDX transmission, with a deterministic quantitative engine fallback.",
-      "Frontend renders pure inline SVG sparklines, sector rotation horizontal bars, and a slide-in 30D stock detail drawer.",
-    ],
-    decision: "Pre-computing JSON on GitHub Actions eliminates CORS failures, API rate-limits on visitor browsers, and backend hosting bills.",
-  },
-  radar: {
-    tag: "AI AUTOMATION · SCHEDULED AGENT",
-    title: "Seminar Radar AI",
-    live: "",
-    repo: "https://github.com/RadityaVirzaA/seminar-radar-ai",
-    problem: "High-signal offline tech, IDX, and business networking events in Jabodetabek are scattered across Luma, Meetup, AllEvents, and news sites—buried under webinars and placeholder spam.",
-    architecture: [
-      "Multi-source Python collectors prioritize official Luma & Meetup in-person listings over AllEvents mirrors and deduplicate by normalized title.",
-      "Strict pre-filter blocks webinars/online events, non-Jabodetabek cities, stale news recaps, and 'lorem ipsum' placeholder spam.",
-      "Single batch prompt to Gemini 2.5 Flash scores relevance (1–10) and writes 1-sentence Indonesian takeaways; seen_events.json prevents repeat emails.",
-    ],
-    decision: "Batching all candidates into 1 Gemini API call per run keeps usage under 1% of the free tier while maintaining high curation quality.",
-  },
+const ROOM_ORDER = ["overview", "export", "idx", "radar", "ventures"];
+const ROOM_SLUGS = {
+  overview: "overview",
+  export: "export-copilot-id",
+  idx: "idx-macro-brief",
+  radar: "seminar-radar-ai",
+  ventures: "ventures-and-notes",
 };
 
+let currentRoom = "overview";
+
+function switchRoom(room, pushHash = true) {
+  if (!ROOM_ORDER.includes(room)) room = "overview";
+  currentRoom = room;
+
+  document.querySelectorAll(".room").forEach((el) => {
+    el.classList.toggle("active", el.id === `room-${room}`);
+  });
+  document.querySelectorAll("[data-room]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.room === room);
+  });
+
+  const crumb = document.getElementById("crumbLabel");
+  if (crumb) crumb.textContent = ROOM_SLUGS[room] || room;
+
+  if (pushHash) {
+    try { history.replaceState(null, "", `#${room}`); } catch (_) {}
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.querySelectorAll("[data-room]").forEach((btn) => {
+  btn.addEventListener("click", () => switchRoom(btn.dataset.room));
+});
+document.querySelectorAll("[data-goto]").forEach((btn) => {
+  btn.addEventListener("click", () => switchRoom(btn.dataset.goto));
+});
+
+// Restore room from URL hash if present
+const initHash = (window.location.hash || "").replace("#", "").trim();
+if (ROOM_ORDER.includes(initHash)) switchRoom(initHash, false);
+
 // 1. Live Jakarta WIB Clock
-function updateJakartaClock() {
+function updateClock() {
   const el = document.getElementById("jakartaClock");
   if (!el) return;
   try {
-    const now = new Date().toLocaleTimeString("en-GB", {
+    const t = new Date().toLocaleTimeString("en-GB", {
       timeZone: "Asia/Jakarta",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
     });
-    el.textContent = `Depok, ID · ${now} WIB`;
+    el.textContent = `Depok, ID · ${t} WIB`;
   } catch (_) {
     el.textContent = "Depok, ID · WIB";
   }
 }
 
-// 2. Scroll Progress Hairline
-window.addEventListener("scroll", () => {
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
-  const bar = document.getElementById("progressBar");
-  if (bar) bar.style.width = `${pct}%`;
-}, { passive: true });
-
-// 3. Pointer-Tracking Subtle Spotlight on Cards (Linear / Raycast craft)
+// 2. Pointer Spotlight on Cards
 document.querySelectorAll(".spot-card").forEach((card) => {
   card.addEventListener("pointermove", (e) => {
     const r = card.getBoundingClientRect();
@@ -78,7 +68,7 @@ document.querySelectorAll(".spot-card").forEach((card) => {
   });
 });
 
-// 4. Theme Toggle (Default: Studio Dark <-> Warm Paper Light)
+// 3. Theme Toggle (Studio Dark default <-> Warm Paper Light)
 const themeBtn = document.getElementById("themeBtn");
 function applyTheme(theme) {
   if (theme === "light") {
@@ -88,231 +78,304 @@ function applyTheme(theme) {
     document.documentElement.removeAttribute("data-theme");
     if (themeBtn) themeBtn.textContent = "Light";
   }
-  try { localStorage.setItem("rv_theme_v2", theme); } catch (_) {}
+  try { localStorage.setItem("rv_wb_theme", theme); } catch (_) {}
 }
-const savedTheme = (() => { try { return localStorage.getItem("rv_theme_v2"); } catch (_) { return null; } })();
+const savedTheme = (() => { try { return localStorage.getItem("rv_wb_theme"); } catch (_) { return null; } })();
 if (savedTheme === "light") applyTheme("light");
 themeBtn?.addEventListener("click", () => {
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
   applyTheme(isLight ? "dark" : "light");
 });
 
-// 5. Copy Email Buttons
-function wireCopyButton(btnId) {
-  const btn = document.getElementById(btnId);
+// 4. Copy Email Helpers
+function wireCopy(id) {
+  const btn = document.getElementById(id);
   if (!btn) return;
   const orig = btn.textContent;
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("radityavirza2629@gmail.com");
       btn.textContent = "Copied ✓";
-      setTimeout(() => (btn.textContent = orig), 1700);
+      setTimeout(() => (btn.textContent = orig), 1600);
     } catch (_) {
       window.open("https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com", "_blank", "noopener");
     }
   });
 }
+wireCopy("railCopyBtn");
+wireCopy("ovCopyBtn");
 
-// 6. Case Study Slide-Over Drawer
-const csBackdrop = document.getElementById("csBackdrop");
-const csDrawer = document.getElementById("csDrawer");
-
-function openCaseStudy(key) {
-  const cs = CASE_STUDIES[key];
-  if (!cs) return;
-  csDrawer.innerHTML = `
-    <div class="cs-head">
-      <div>
-        <div class="w-meta">${cs.tag}</div>
-        <h3 class="cs-title">${cs.title}</h3>
-      </div>
-      <button class="icon-pill" id="closeCsBtn" type="button">Esc</button>
-    </div>
-    <div class="cs-block">
-      <h4>The Problem</h4>
-      <p>${cs.problem}</p>
-    </div>
-    <div class="cs-block">
-      <h4>Architecture &amp; Build</h4>
-      <ul>${cs.architecture.map((a) => `<li>${a}</li>`).join("")}</ul>
-    </div>
-    <div class="cs-block">
-      <h4>Key Engineering Decision</h4>
-      <p>${cs.decision}</p>
-    </div>
-    <div class="w-actions" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line);">
-      ${cs.live ? `<a class="w-btn w-btn-primary" href="${cs.live}" target="_blank" rel="noopener">Open Live App ↗</a>` : ""}
-      <a class="w-btn" href="${cs.repo}" target="_blank" rel="noopener">View GitHub Repo ↗</a>
-    </div>
-  `;
-  csBackdrop.classList.add("open");
-  csDrawer.classList.add("open");
-  csDrawer.setAttribute("aria-hidden", "false");
-  document.getElementById("closeCsBtn").onclick = closeCaseStudy;
-}
-
-function closeCaseStudy() {
-  csBackdrop.classList.remove("open");
-  csDrawer.classList.remove("open");
-  csDrawer.setAttribute("aria-hidden", "true");
-}
-
-document.querySelectorAll("[data-case]").forEach((btn) => {
-  btn.addEventListener("click", () => openCaseStudy(btn.dataset.case));
-});
-csBackdrop?.addEventListener("click", closeCaseStudy);
-
-// 7. Live Export Margin Sandbox
-let sbTerm = "FOB";
-function updateExportSandbox() {
-  const tons = parseInt(document.getElementById("sbVolSlider")?.value || "18", 10);
-  const kg = tons * 1000;
-  const fx = 16200;
-  const buyUsd = (kg * 17500) / fx;
-  const sellUsd = kg * 1.45;
-  const inlandDocsUsd = sbTerm === "EXW" ? 0 : (6500000 + 5200000) / fx;
-  const freightUsd = sbTerm === "CIF" ? Math.round((tons / 18) * 2400) : 0;
-  const insUsd = sbTerm === "CIF" ? sellUsd * 1.1 * 0.005 : 0;
-  const logUsd = inlandDocsUsd + freightUsd + insUsd;
-  const costUsd = buyUsd + logUsd;
-  const profitUsd = sellUsd - costUsd;
-  const margin = (profitUsd / sellUsd) * 100;
-  const be = costUsd / kg;
-
-  document.getElementById("sbVolLabel").textContent = `${tons}T`;
-  document.getElementById("sbProfit").textContent = (profitUsd < 0 ? "-$" : "$") + Math.abs(Math.round(profitUsd)).toLocaleString("en-US");
-  document.getElementById("sbMargin").textContent = `${margin.toFixed(1)}% margin`;
-  document.getElementById("sbRev").textContent = `$${Math.round(sellUsd).toLocaleString("en-US")}`;
-  document.getElementById("sbBe").textContent = `$${be.toFixed(2)}/kg`;
-
-  const base = Math.max(sellUsd, costUsd, 1);
-  document.getElementById("sbBarCogs").style.width = `${(buyUsd / base) * 100}%`;
-  document.getElementById("sbBarLog").style.width = `${(logUsd / base) * 100}%`;
-  document.getElementById("sbBarProf").style.width = `${(Math.max(0, profitUsd) / base) * 100}%`;
-}
-
-document.querySelectorAll("#sbIncotermGroup .seg-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#sbIncotermGroup .seg-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    sbTerm = btn.dataset.term;
-    updateExportSandbox();
-  });
-});
-document.getElementById("sbVolSlider")?.addEventListener("input", updateExportSandbox);
-
-// 8. Live IDX Market Widget
-let idxPayload = {
-  updated_at_wib: "Live Feed",
-  macro: [
-    { label: "IHSG", price: 5213.26, change_1d_pct: 0.41, unit: "pts" },
-    { label: "USD / IDR", price: 16210, change_1d_pct: 0.28, unit: "IDR" },
-    { label: "Gold", price: 2642.5, change_1d_pct: 0.85, unit: "USD/oz" },
-    { label: "WTI Oil", price: 69.8, change_1d_pct: -0.45, unit: "USD/bbl" },
-  ],
-  stocks: [
-    { symbol: "ANTM.JK", price: 1580, change_1m_pct: 6.4 },
-    { symbol: "ADRO.JK", price: 2490, change_1m_pct: 4.1 },
-    { symbol: "BBCA.JK", price: 9850, change_1m_pct: 1.9 },
-    { symbol: "TLKM.JK", price: 2740, change_1m_pct: -1.6 },
-  ],
+// 5. ROOM 2 — Export Copilot ID Multi-Commodity Live Workbench + Quick HS Tester
+const EXPORT_PRESETS = {
+  charcoal: { hs: "4402.20", buyIdr: 17500, sellUsd: 1.45, inlandIdr: 6500000, docsIdr: 5200000, freightBase: 2400, defaultTons: 18 },
+  coffee:   { hs: "0901.11", buyIdr: 118000, sellUsd: 9.80, inlandIdr: 3200000, docsIdr: 3800000, freightBase: 1650, defaultTons: 5 },
+  teak:     { hs: "9403.60", buyIdr: 72000, sellUsd: 6.40, inlandIdr: 7500000, docsIdr: 6800000, freightBase: 2900, defaultTons: 6 },
 };
-let idxView = "macro";
+let exPresetKey = "charcoal";
+let exTerm = "FOB";
+let spotUsdIdr = 16200;
 
-function renderIdxSandbox() {
-  const grid = document.getElementById("sbIdxGrid");
-  if (!grid) return;
-  if (idxView === "macro") {
-    grid.innerHTML = (idxPayload.macro || []).slice(0, 4).map((m) => {
-      const cls = m.change_1d_pct >= 0 ? "color:var(--pos);" : "color:var(--neg);";
-      const sign = m.change_1d_pct >= 0 ? "+" : "";
-      const pfx = m.unit === "IDR" ? "Rp " : (m.unit || "").startsWith("USD") ? "$" : "";
-      const val = m.unit === "IDR" ? Math.round(m.price).toLocaleString("id-ID") : m.price.toLocaleString("en-US", { maximumFractionDigits: 1 });
-      return `<div class="idx-tile">
-        <div><div class="idx-k">${m.label.replace(" (IDX Composite)", "").replace(" (COMEX)", "")}</div><div class="idx-v">${pfx}${val}</div></div>
-        <span class="idx-d" style="${cls}">${sign}${m.change_1d_pct.toFixed(1)}%</span>
-      </div>`;
-    }).join("");
-  } else {
-    grid.innerHTML = [...(idxPayload.stocks || [])]
-      .sort((a, b) => Math.abs(b.change_1m_pct) - Math.abs(a.change_1m_pct))
-      .slice(0, 4)
-      .map((s) => {
-        const cls = s.change_1m_pct >= 0 ? "color:var(--pos);" : "color:var(--neg);";
-        const sign = s.change_1m_pct >= 0 ? "+" : "";
-        return `<div class="idx-tile">
-          <div><div class="idx-k">${s.symbol.replace(".JK", "")}</div><div class="idx-v">Rp ${Math.round(s.price).toLocaleString("id-ID")}</div></div>
-          <span class="idx-d" style="${cls}">${sign}${s.change_1m_pct.toFixed(1)}%</span>
-        </div>`;
-      }).join("");
-  }
-}
-
-async function fetchLiveIdx() {
+async function syncSpotFx() {
   try {
-    const res = await fetch("/idx-macro-brief/data/market_data.json");
-    if (res.ok) {
-      const d = await res.json();
-      if (d?.macro?.length) {
-        idxPayload = d;
-        const st = document.getElementById("sbIdxStamp");
-        if (st) st.textContent = `SYNCED · ${d.updated_at_wib || "Live"}`;
-        renderIdxSandbox();
+    const r = await fetch("https://open.er-api.com/v6/latest/USD");
+    if (r.ok) {
+      const d = await r.json();
+      if (d?.rates?.IDR) {
+        spotUsdIdr = Math.round(d.rates.IDR);
+        updateExportWorkbench();
       }
     }
   } catch (_) {}
 }
 
-document.querySelectorAll("#sbIdxTabs .seg-btn").forEach((btn) => {
+function updateExportWorkbench() {
+  const p = EXPORT_PRESETS[exPresetKey];
+  const tons = parseInt(document.getElementById("exVolRange")?.value || String(p.defaultTons), 10);
+  const shockPct = parseFloat(document.getElementById("exFxRange")?.value || "0");
+  const kg = tons * 1000;
+  const fx = Math.round(spotUsdIdr * (1 + shockPct / 100));
+
+  const revUsd = kg * p.sellUsd;
+  const cogsUsd = (kg * p.buyIdr) / fx;
+  const localUsd = exTerm === "EXW" ? 0 : (p.inlandIdr + p.docsIdr) / fx;
+  const freightUsd = (exTerm === "CFR" || exTerm === "CIF") ? Math.round((tons / Math.max(5, p.defaultTons)) * p.freightBase) : 0;
+  const insUsd = exTerm === "CIF" ? revUsd * 1.1 * 0.005 : 0;
+  const bankUsd = revUsd * 0.005;
+
+  const logUsd = localUsd + freightUsd + insUsd + bankUsd;
+  const totalCostUsd = cogsUsd + logUsd;
+  const profitUsd = revUsd - totalCostUsd;
+  const profitIdr = profitUsd * fx;
+  const margin = revUsd > 0 ? (profitUsd / revUsd) * 100 : 0;
+  const be = totalCostUsd / kg;
+
+  document.getElementById("exVolText").textContent = `${kg.toLocaleString("en-US")} kg (${tons}T)`;
+  document.getElementById("exFxText").textContent = `Rp ${fx.toLocaleString("id-ID")} (${shockPct >= 0 ? "+" : ""}${shockPct.toFixed(1)}%)`;
+  document.getElementById("exBasisLabel").textContent = `NET PROFIT · ${exTerm}`;
+  document.getElementById("exProfitUsd").textContent = `${profitUsd < 0 ? "-$" : "$"}${Math.abs(Math.round(profitUsd)).toLocaleString("en-US")}`;
+  document.getElementById("exProfitIdr").textContent = `Rp ${Math.round(profitIdr).toLocaleString("id-ID")}`;
+  document.getElementById("exMarginPill").textContent = `${margin.toFixed(1)}% margin`;
+  document.getElementById("exRev").textContent = `$${Math.round(revUsd).toLocaleString("en-US")}`;
+  document.getElementById("exBe").textContent = `$${be.toFixed(2)}/kg`;
+  document.getElementById("exHsBadge").textContent = p.hs;
+
+  const base = Math.max(revUsd, totalCostUsd, 1);
+  document.getElementById("exBarCogs").style.width = `${(cogsUsd / base) * 100}%`;
+  document.getElementById("exBarLog").style.width = `${(logUsd / base) * 100}%`;
+  document.getElementById("exBarProf").style.width = `${(Math.max(0, profitUsd) / base) * 100}%`;
+}
+
+document.querySelectorAll("#exPresetGroup .seg-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#sbIdxTabs .seg-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#exPresetGroup .seg-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    idxView = btn.dataset.view;
-    renderIdxSandbox();
+    exPresetKey = btn.dataset.preset;
+    const range = document.getElementById("exVolRange");
+    if (range) range.value = String(EXPORT_PRESETS[exPresetKey].defaultTons);
+    updateExportWorkbench();
+  });
+});
+document.querySelectorAll("#exTermGroup .seg-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#exTermGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    exTerm = btn.dataset.term;
+    updateExportWorkbench();
+  });
+});
+document.getElementById("exVolRange")?.addEventListener("input", updateExportWorkbench);
+document.getElementById("exFxRange")?.addEventListener("input", updateExportWorkbench);
+
+const HS_MINI = [
+  { q: "arang briket charcoal kelapa", code: "4402.20", name: "Coconut Shell Charcoal (MSDS + SHT)" },
+  { q: "kopi coffee arabica robusta", code: "0901.11", name: "Green Coffee Beans (Phyto + ICO + EUDR)" },
+  { q: "udang shrimp seafood ikan", code: "0306.17", name: "Frozen Shrimps & Prawns (BKIPM + HACCP)" },
+  { q: "nikel nickel tambang mineral", code: "2604.00", name: "Nickel Ores & Concentrates (Surveyor LS + PE)" },
+  { q: "rotan kayu furnitur mebel furniture teak", code: "9403.60", name: "Wooden / Rattan Furniture (SVLK / V-Legal)" },
+  { q: "cengkeh cloves pala lada rempah spices", code: "0907.10", name: "Whole Cloves & Spices (Phyto + Fumigation)" },
+  { q: "baju kaos pakaian apparel garment tshirt", code: "6109.10", name: "Knitted Cotton Apparel (Invoice + FTA COO)" },
+  { q: "sawit cpo palm oil", code: "1511.90", name: "Refined Palm Olein (PE Kemendag + LS)" },
+];
+function renderQuickHs(val = "") {
+  const box = document.getElementById("exHsHits");
+  if (!box) return;
+  const low = val.trim().toLowerCase();
+  const matches = low
+    ? HS_MINI.filter((x) => x.q.includes(low) || x.code.includes(low) || x.name.toLowerCase().includes(low)).slice(0, 3)
+    : HS_MINI.slice(0, 2);
+  box.innerHTML = matches.length
+    ? matches.map((m) => `<div class="hs-hit"><span>${m.name}</span><code>HS ${m.code}</code></div>`).join("")
+    : `<div class="hs-hit"><span>Open full app to search all 5,613 HS 2022 codes</span><code>5,613 →</code></div>`;
+}
+document.getElementById("exHsInput")?.addEventListener("input", (e) => renderQuickHs(e.target.value));
+
+// 6. ROOM 3 — IDX Macro & Commodity Brief Terminal Stage
+let idxData = {
+  updated_at_wib: "Live Feed",
+  macro: [
+    { label: "IHSG", price: 5213.26, change_1d_pct: 0.41, change_1m_pct: -0.05, unit: "pts" },
+    { label: "USD / IDR", price: 16210, change_1d_pct: 0.28, change_1m_pct: 0.81, unit: "IDR" },
+    { label: "Gold (COMEX)", price: 2642.5, change_1d_pct: 0.85, change_1m_pct: 2.4, unit: "USD/oz" },
+    { label: "WTI Crude Oil", price: 69.8, change_1d_pct: -0.45, change_1m_pct: -1.2, unit: "USD/bbl" },
+    { label: "Copper", price: 4.12, change_1d_pct: 0.62, change_1m_pct: 1.8, unit: "USD/lb" },
+    { label: "Arabica Coffee", price: 318.4, change_1d_pct: 1.15, change_1m_pct: 5.3, unit: "USc/lb" },
+  ],
+  stocks: [
+    { symbol: "ANTM.JK", name: "Aneka Tambang", sector: "Energy & Commodities", price: 1580, change_1d_pct: 1.6, change_1m_pct: 6.4 },
+    { symbol: "ADRO.JK", name: "Alamtri Resources", sector: "Energy & Commodities", price: 2490, change_1d_pct: 0.8, change_1m_pct: 4.1 },
+    { symbol: "INCO.JK", name: "Vale Indonesia", sector: "Energy & Commodities", price: 3720, change_1d_pct: 1.1, change_1m_pct: 3.2 },
+    { symbol: "AMRT.JK", name: "Sumber Alfaria", sector: "Consumer & Retail", price: 2890, change_1d_pct: 0.4, change_1m_pct: 2.5 },
+    { symbol: "BBCA.JK", name: "Bank Central Asia", sector: "Financials", price: 9850, change_1d_pct: 0.3, change_1m_pct: 1.9 },
+    { symbol: "TLKM.JK", name: "Telkom Indonesia", sector: "Tech & Telco", price: 2740, change_1d_pct: -0.7, change_1m_pct: -1.6 },
+  ],
+};
+let idxActiveTab = "macro";
+
+function renderIdxStage() {
+  const box = document.getElementById("idxStageBody");
+  if (!box) return;
+
+  if (idxActiveTab === "macro") {
+    box.innerHTML = `<div class="idx-stage-grid">${(idxData.macro || []).slice(0, 6).map((m) => {
+      const cls = m.change_1d_pct >= 0 ? "color:var(--pos);" : "color:var(--neg);";
+      const s = m.change_1d_pct >= 0 ? "+" : "";
+      const pfx = m.unit === "IDR" ? "Rp " : (m.unit || "").startsWith("USD") ? "$" : "";
+      const val = m.unit === "IDR" ? Math.round(m.price).toLocaleString("id-ID") : m.price.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      return `<div class="idx-card">
+        <div class="idx-card-k">${m.label.replace(" (IDX Composite)", "")}</div>
+        <div class="idx-card-v">${pfx}${val}</div>
+        <div class="idx-card-d" style="${cls}">1D ${s}${m.change_1d_pct.toFixed(2)}%</div>
+      </div>`;
+    }).join("")}</div>`;
+    return;
+  }
+
+  if (idxActiveTab === "sectors") {
+    const groups = {};
+    (idxData.stocks || []).forEach((st) => {
+      if (!groups[st.sector]) groups[st.sector] = [];
+      groups[st.sector].push(st.change_1m_pct);
+    });
+    const rows = Object.entries(groups)
+      .map(([sec, arr]) => ({ sec, avg: arr.reduce((a, b) => a + b, 0) / arr.length }))
+      .sort((a, b) => b.avg - a.avg);
+    const maxAbs = Math.max(...rows.map((r) => Math.abs(r.avg)), 1);
+    box.innerHTML = rows.map((r) => {
+      const w = Math.max(8, (Math.abs(r.avg) / maxAbs) * 100);
+      const col = r.avg >= 0 ? "var(--pos)" : "var(--neg)";
+      const s = r.avg >= 0 ? "+" : "";
+      return `<div class="sector-row">
+        <span>${r.sec}</span>
+        <div class="sector-track"><div class="sector-fill" style="width:${w}%;background:${col};"></div></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;text-align:right;color:${col};">${s}${r.avg.toFixed(1)}%</span>
+      </div>`;
+    }).join("");
+    return;
+  }
+
+  box.innerHTML = `<div class="idx-stage-grid">${(idxData.stocks || []).slice(0, 6).map((st) => {
+    const cls = st.change_1m_pct >= 0 ? "color:var(--pos);" : "color:var(--neg);";
+    const s = st.change_1m_pct >= 0 ? "+" : "";
+    return `<div class="idx-card">
+      <div class="idx-card-k">${st.symbol.replace(".JK", "")} · ${st.sector.split(" ")[0]}</div>
+      <div class="idx-card-v">Rp ${Math.round(st.price).toLocaleString("id-ID")}</div>
+      <div class="idx-card-d" style="${cls}">1M ${s}${st.change_1m_pct.toFixed(1)}%</div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+async function fetchLiveIdxData() {
+  try {
+    const r = await fetch("/idx-macro-brief/data/market_data.json");
+    if (r.ok) {
+      const d = await r.json();
+      if (d?.macro?.length) {
+        idxData = d;
+        const stamp = document.getElementById("idxSyncStamp");
+        if (stamp) stamp.textContent = `SYNCED · ${d.updated_at_wib || "Live"}`;
+        renderIdxStage();
+      }
+    }
+  } catch (_) {}
+}
+
+document.querySelectorAll("#idxTabGroup .seg-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#idxTabGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    idxActiveTab = btn.dataset.tab;
+    renderIdxStage();
   });
 });
 
-// 9. Seminar Radar Filter
-const RADAR_SAMPLES = [
-  { cat: "ai", title: "ERIA × AI Salon Indonesia", sub: "Sentral Senayan II · Offline", score: "10/10" },
-  { cat: "ai", title: "AI for Indonesia Hackathon", sub: "BINUS JWC Senayan · Luma", score: "9/10" },
-  { cat: "export", title: "Indonesia Furniture Expo (IFEX)", sub: "ICE BSD · B2B Export", score: "9/10" },
+// 7. ROOM 4 — Seminar Radar AI Pipeline Inspector & Filter
+const PIPE_EXPLANATIONS = {
+  collect: "Stage 01 — Pulls Luma Jakarta & Meetup physical events FIRST, then AllEvents Jabodetabek and Google News RSS. Deduplicates by normalized title so official registration links always beat third-party mirrors.",
+  prefilter: "Stage 02 — Deterministic guard drops all webinars/Zoom/online listings, non-Jabodetabek cities, past-event news recaps, and template spam containing 'lorem ipsum'.",
+  gemini: "Stage 03 — Sends remaining candidates in one single JSON batch call to Gemini 2.5 Flash to score relevance (1–10), classify topic, and write a 1-sentence Indonesian takeaway.",
+  digest: "Stage 04 — Hashes approved event URLs into seen_events.json (committed back via GitHub Actions) so no event is ever emailed twice, then delivers a mobile HTML digest via Gmail SMTP.",
+};
+
+function renderPipeStep(step = "collect") {
+  const box = document.getElementById("pipeDetail");
+  if (box) box.textContent = PIPE_EXPLANATIONS[step] || "";
+}
+document.querySelectorAll("#pipeSteps .pipe-node").forEach((node) => {
+  node.addEventListener("click", () => {
+    document.querySelectorAll("#pipeSteps .pipe-node").forEach((n) => n.classList.remove("active"));
+    node.classList.add("active");
+    renderPipeStep(node.dataset.step);
+  });
+});
+
+const RADAR_EVENTS = [
+  { cat: "ai", title: "ERIA × AI Salon Indonesia: What Machines Cannot Make", venue: "Sentral Senayan II, Jakarta · Offline", score: "10/10" },
+  { cat: "ai", title: "AI for Indonesia Builders Gathering", venue: "BINUS JWC Campus, Senayan · Luma Official", score: "9/10" },
+  { cat: "export", title: "Indonesia International Furniture Expo (IFEX)", venue: "ICE BSD City, Tangerang · B2B Trade", score: "9/10" },
+  { cat: "idx", title: "Sekolah Pasar Modal (SPM) Tatap Muka", venue: "Gedung Bursa Efek Indonesia, SCBD · IDX", score: "9/10" },
+  { cat: "export", title: "Indonesia Warehousing & Logistics Expo (IWALEX)", venue: "Cikarang Selatan, Bekasi · Supply Chain", score: "8/10" },
 ];
-function renderRadar(cat = "all") {
-  const list = document.getElementById("sbRadarList");
-  if (!list) return;
-  const rows = cat === "all" ? RADAR_SAMPLES : RADAR_SAMPLES.filter((r) => r.cat === cat);
-  list.innerHTML = rows.map((r) => `
-    <div class="radar-row">
-      <div><strong>${r.title}</strong><div class="radar-sub">${r.sub}</div></div>
-      <span class="radar-score">${r.score}</span>
+function renderRadarStage(cat = "all") {
+  const box = document.getElementById("radarStageList");
+  if (!box) return;
+  const list = cat === "all" ? RADAR_EVENTS : RADAR_EVENTS.filter((e) => e.cat === cat);
+  box.innerHTML = list.map((e) => `
+    <div class="radar-feed-row">
+      <div>
+        <strong>${e.title}</strong>
+        <div style="font-size:0.75rem;color:var(--muted);">${e.venue}</div>
+      </div>
+      <span class="pill-pos">${e.score}</span>
     </div>
   `).join("");
 }
-document.querySelectorAll("#sbRadarTabs .seg-btn").forEach((btn) => {
+document.querySelectorAll("#radarFilterGroup .seg-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#sbRadarTabs .seg-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#radarFilterGroup .seg-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    renderRadar(btn.dataset.cat);
+    renderRadarStage(btn.dataset.cat);
   });
 });
 
-// 10. Expandable Experience
+// 8. ROOM 5 — Expandable Experience Ledger
 document.querySelectorAll(".exp-trigger").forEach((t) => {
   t.addEventListener("click", () => t.closest(".exp-item")?.classList.toggle("open"));
 });
 
-// 11. Command Palette (⌘K)
+// 9. Command Palette (⌘K / Ctrl+K) & Keyboard Room Shortcuts (1–5)
 const COMMANDS = [
-  { label: "Open Export Copilot ID", hint: "Live App", run: () => window.open("https://radityavirzaa.github.io/export-copilot-id/", "_blank", "noopener") },
-  { label: "Open IDX Macro & Commodity Brief", hint: "Live App", run: () => window.open("https://radityavirzaa.github.io/idx-macro-brief/", "_blank", "noopener") },
-  { label: "Read Export Copilot Case Study", hint: "Drawer", run: () => openCaseStudy("export") },
-  { label: "Read IDX Brief Case Study", hint: "Drawer", run: () => openCaseStudy("idx") },
-  { label: "Read Seminar Radar Case Study", hint: "Drawer", run: () => openCaseStudy("radar") },
-  { label: "Jump to Ventures", hint: "#ventures", run: () => document.getElementById("ventures")?.scrollIntoView({ behavior: "smooth" }) },
-  { label: "Copy Email", hint: "radityavirza2629@gmail.com", run: () => navigator.clipboard?.writeText("radityavirza2629@gmail.com") },
-  { label: "Toggle Dark / Light Theme", hint: "Theme", run: () => themeBtn?.click() },
+  { label: "1 · Go to Overview", hint: "Key 1", run: () => switchRoom("overview") },
+  { label: "2 · Go to Export Copilot ID Stage", hint: "Key 2", run: () => switchRoom("export") },
+  { label: "3 · Go to IDX Macro Brief Stage", hint: "Key 3", run: () => switchRoom("idx") },
+  { label: "4 · Go to Seminar Radar AI Stage", hint: "Key 4", run: () => switchRoom("radar") },
+  { label: "5 · Go to Ventures, Experience & Notes", hint: "Key 5", run: () => switchRoom("ventures") },
+  { label: "Launch Full Export Copilot ID App", hint: "External", run: () => window.open("https://radityavirzaa.github.io/export-copilot-id/", "_blank", "noopener") },
+  { label: "Launch Full IDX Macro Dashboard", hint: "External", run: () => window.open("https://radityavirzaa.github.io/idx-macro-brief/", "_blank", "noopener") },
+  { label: "Copy Email Address", hint: "radityavirza2629@gmail.com", run: () => navigator.clipboard?.writeText("radityavirza2629@gmail.com") },
+  { label: "Open LinkedIn Profile", hint: "External", run: () => window.open("https://www.linkedin.com/in/radityavirza/", "_blank", "noopener") },
+  { label: "Toggle Dark / Light Theme", hint: "Appearance", run: () => themeBtn?.click() },
 ];
+
 const cmdBackdrop = document.getElementById("cmdBackdrop");
 const cmdInput = document.getElementById("cmdInput");
 const cmdList = document.getElementById("cmdList");
@@ -340,39 +403,38 @@ function closeCmd() {
 }
 
 document.getElementById("cmdBtn")?.addEventListener("click", openCmd);
+document.getElementById("topCmdBtn")?.addEventListener("click", openCmd);
 cmdBackdrop?.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
 cmdInput?.addEventListener("input", (e) => renderCommands(e.target.value));
 
 document.addEventListener("keydown", (e) => {
+  const tag = (e.target?.tagName || "").toLowerCase();
+  const inInput = tag === "input" || tag === "textarea" || tag === "select";
+
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     cmdBackdrop.classList.contains("open") ? closeCmd() : openCmd();
-  } else if (e.key === "Escape") {
-    if (cmdBackdrop.classList.contains("open")) closeCmd();
-    if (csDrawer.classList.contains("open")) closeCaseStudy();
+    return;
+  }
+  if (e.key === "Escape" && cmdBackdrop.classList.contains("open")) {
+    closeCmd();
+    return;
+  }
+  if (!inInput && !e.metaKey && !e.ctrlKey && !e.altKey && !cmdBackdrop.classList.contains("open")) {
+    const idx = parseInt(e.key, 10);
+    if (idx >= 1 && idx <= 5) {
+      switchRoom(ROOM_ORDER[idx - 1]);
+    }
   }
 });
 
-// 12. Scroll Reveal
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.1 }
-);
-document.querySelectorAll(".reveal:not(.in)").forEach((el) => observer.observe(el));
-
-// Init
-updateJakartaClock();
-setInterval(updateJakartaClock, 30000);
-wireCopyButton("heroCopyEmail");
-wireCopyButton("footerCopyEmail");
-updateExportSandbox();
-renderIdxSandbox();
-fetchLiveIdx();
-renderRadar("all");
+// Init All Rooms
+updateClock();
+setInterval(updateClock, 30000);
+updateExportWorkbench();
+syncSpotFx();
+renderQuickHs("");
+renderIdxStage();
+fetchLiveIdxData();
+renderPipeStep("collect");
+renderRadarStage("all");
