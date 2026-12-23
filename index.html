@@ -3,328 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raditya Virza</title>
-  <meta name="description" content="Raditya Virza — AI tools, Indonesian export trade utilities, and market intelligence dashboards." />
+  <title>Raditya Virza — Builder &amp; Founder</title>
+  <meta name="description" content="Raditya Virza — Founder and builder in Depok / Jakarta shipping practical AI tools, Indonesian export utilities, and IDX market dashboards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --canvas: #faf9f5;
-      --surface: #f3f1e9;
-      --surface-hover: #eae7dc;
-      --ink: #141413;
-      --body: #3d3d3a;
-      --muted: #6e6d68;
-      --line: #dedcd1;
-      --line-strong: #c2c0b6;
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    ::selection { background: #141413; color: #faf9f5; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--canvas);
-      color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 40px 22px 84px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 52px;
-    }
-    .name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    nav { display: flex; gap: 20px; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 150ms ease;
-    }
-    nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Editorial Intro */
-    .intro { margin-bottom: 56px; }
-    .statement {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-      font-weight: 400;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      max-width: 24ch;
-      margin-bottom: 18px;
-    }
-    .statement strong {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.92em;
-      letter-spacing: -0.025em;
-    }
-    .bio {
-      font-size: 0.96rem;
-      color: var(--body);
-      max-width: 56ch;
-      margin-bottom: 24px;
-    }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-dark { background: var(--ink); color: var(--canvas); }
-    .btn-dark:hover { background: #2c2c29; }
-    .btn-oat { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-    .btn-oat:hover { background: var(--surface-hover); border-color: var(--line-strong); }
-
-    /* Projects — Editorial Index List (no cookie-cutter card grid) */
-    h2 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .project-list {
-      border-top: 1px solid var(--line);
-      margin-bottom: 52px;
-    }
-    .project-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px 24px;
-      align-items: start;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    @media (max-width: 600px) {
-      .project-row { grid-template-columns: 1fr; }
-    }
-    .p-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 5px;
-    }
-    .p-desc {
-      font-size: 0.9rem;
-      color: var(--body);
-      max-width: 56ch;
-      margin-bottom: 10px;
-    }
-    .p-stack {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .p-links {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .link-pill {
-      padding: 7px 13px;
-      border-radius: 7px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
-    }
-    .link-pill:hover { background: var(--surface-hover); border-color: var(--ink); }
-    .link-pill:active { transform: scale(0.97); }
-    .link-muted {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 7px 4px;
-    }
-    .link-muted:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Short Stack / Info Strip */
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      padding: 20px 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      margin-bottom: 48px;
-    }
-    @media (max-width: 580px) { .meta-grid { grid-template-columns: 1fr; } }
-    .meta-k { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .meta-v { font-size: 0.88rem; color: var(--ink); }
-
-    footer {
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-    .btn-oat { cursor: pointer; font-family: inherit; }
-    .contact-strip {
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .contact-strip.open {
-      display: flex;
-    }
-    .contact-addr {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
-      color: var(--ink);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="name">Raditya Virza</div>
-      <nav>
+    <header class="topbar">
+      <div class="brand-left">
+        <a class="brand-name" href="#">Raditya Virza</a>
+        <span class="live-clock" id="jakartaClock">Depok, ID · WIB</span>
+      </div>
+      <nav class="nav">
         <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
         <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">Email</a>
       </nav>
     </header>
 
-    <section class="intro">
-      <h1 class="statement">
-        <strong>Builder in Jabodetabek</strong> shipping small, useful tools for Indonesian trade, markets, and AI workflows.
-      </h1>
-      <p class="bio">
-        Started by building a 1-of-1 custom apparel brand and working on Indonesian B2B export trade. Now I also build zero-server Python pipelines and browser utilities—from export pricing and HS lookup to daily IDX macro briefs.
-      </p>
-      <div class="actions">
-        <a class="btn btn-dark" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-oat" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="btn btn-oat" id="contactToggle" type="button">Contact</button>
+    <!-- Asymmetric Editorial Hero with Portrait -->
+    <section class="hero">
+      <div class="reveal in">
+        <h1 class="hero-title">
+          Building practical tools for <em>Indonesian trade</em>, markets, and AI workflows.
+        </h1>
+        <p class="hero-bio">
+          I’m Raditya—founder of an independent apparel venture, exploring B2B export trade, and shipping zero-server Python &amp; web utilities from Depok, Indonesia.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#work">Explore Work</a>
+          <a class="btn btn-oat" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-oat" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="btn btn-oat" id="heroCopyEmail" type="button">Copy Email</button>
+        </div>
       </div>
-      <div class="contact-strip" id="contactStrip" aria-hidden="true">
-        <span class="contact-addr">radityavirza2629@gmail.com</span>
-        <button class="link-pill" id="copyEmailBtn" type="button">Copy</button>
-        <a class="link-pill" href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">Open Gmail</a>
+
+      <div class="portrait-col reveal in" style="transition-delay: 90ms;">
+        <figure class="portrait-frame">
+          <div class="portrait-img-wrap">
+            <img src="assets/portrait.jpg" alt="Raditya Virza" width="720" height="860" />
+          </div>
+          <figcaption class="portrait-caption">
+            <span>Raditya Virza</span>
+            <span>Jabodetabek, ID</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
+    <!-- Visual Project Showcase -->
     <section id="work">
-      <h2>Selected Work</h2>
-      <div class="project-list">
-        <article class="project-row">
+      <div class="sec-head">
+        <h2 class="sec-title">Selected Work</h2>
+        <span class="sec-note">Live browser tools &amp; automated pipelines</span>
+      </div>
+
+      <div class="showcase-list">
+        <!-- Project 1: Export Copilot ID -->
+        <article class="showcase-card reveal">
           <div>
-            <h3 class="p-title">Export Copilot ID</h3>
-            <p class="p-desc">Calculate EXW/FOB/CFR/CIF margins with live FX shock tests, search 5,613 HS 2022 codes, and export printable PDF proforma quotations.</p>
-            <div class="p-stack">JavaScript · Live FX API · HS 2022 · Print PDF</div>
+            <div class="sc-meta">EXPORT TRADE · LIVE WEB APP</div>
+            <h3 class="sc-title">Export Copilot ID</h3>
+            <p class="sc-desc">
+              Built to remove spreadsheet guesswork for Indonesian exporters—simulate EXW/FOB/CFR/CIF margins with live FX shock tests, search 5,613 HS 2022 codes, screen buyer fraud flags, and print PDF proforma quotes.
+            </p>
+            <div class="sc-tags">
+              <span class="sc-tag">JavaScript</span>
+              <span class="sc-tag">Live FX API</span>
+              <span class="sc-tag">5,613 HS 2022</span>
+              <span class="sc-tag">Print PDF</span>
+            </div>
+            <div class="sc-links">
+              <a class="sc-btn" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Open Live App ↗</a>
+              <a class="sc-ghost" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Source Code</a>
+            </div>
           </div>
-          <div class="p-links">
-            <a class="link-pill" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Open App</a>
-            <a class="link-muted" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Code</a>
+
+          <div class="preview-stage pv-export" aria-hidden="true">
+            <div class="pv-top">
+              <span>FOB Tanjung Priok · 18,000 kg</span>
+              <span class="pv-pill-lime">21.4% margin</span>
+            </div>
+            <div class="pv-big-row">
+              <span class="pv-big-num">$5,584.20</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#454745;">Rp 90.46M net</span>
+            </div>
+            <div class="pv-bar">
+              <div style="width:66%;background:#163300;"></div>
+              <div style="width:12%;background:#4d7c0f;"></div>
+              <div style="width:22%;background:#9fe870;"></div>
+            </div>
+            <div class="pv-mini-grid">
+              <div>HS CODE<strong>4402.20</strong></div>
+              <div>USD/IDR<strong>16,200</strong></div>
+              <div>PROFORMA<strong>PDF Ready</strong></div>
+            </div>
           </div>
         </article>
 
-        <article class="project-row">
+        <!-- Project 2: IDX Macro & Commodity Brief -->
+        <article class="showcase-card reveal">
           <div>
-            <h3 class="p-title">IDX Macro &amp; Commodity Brief</h3>
-            <p class="p-desc">Daily snapshot of IHSG, USD/IDR, global commodities, and multi-sector IDX equities with sector rotation bars and slide-in stock analytics.</p>
-            <div class="p-stack">Python · Gemini 2.5 Flash · GitHub Actions · SVG</div>
+            <div class="sc-meta">FINTECH &amp; MARKETS · AUTO-UPDATED DAILY</div>
+            <h3 class="sc-title">IDX Macro &amp; Commodity Brief</h3>
+            <p class="sc-desc">
+              Daily market terminal connecting IHSG, USD/IDR, and global commodities (Gold, Oil, Copper, Coffee) with multi-sector Indonesian equities, sector rotation bars, and slide-in 30D stock analytics.
+            </p>
+            <div class="sc-tags">
+              <span class="sc-tag">Python</span>
+              <span class="sc-tag">Gemini 2.5 Flash</span>
+              <span class="sc-tag">GitHub Actions</span>
+              <span class="sc-tag">SVG Charts</span>
+            </div>
+            <div class="sc-links">
+              <a class="sc-btn" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open Dashboard ↗</a>
+              <a class="sc-ghost" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Source Code</a>
+            </div>
           </div>
-          <div class="p-links">
-            <a class="link-pill" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open App</a>
-            <a class="link-muted" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Code</a>
+
+          <div class="preview-stage pv-idx" aria-hidden="true">
+            <div class="pv-tape">
+              <div>IHSG<strong>5,213</strong><span style="color:#15803d;">+0.41%</span></div>
+              <div>GOLD<strong>$2,642</strong><span style="color:#15803d;">+1.20%</span></div>
+              <div>USD/IDR<strong>16,210</strong><span style="color:#b91c1c;">+0.35%</span></div>
+            </div>
+            <div class="pv-sector-rows">
+              <div class="pv-srow">
+                <span>Energy &amp; Commodities</span>
+                <div class="pv-strack"><div class="pv-sfill" style="width:82%;background:#15803d;"></div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;color:#15803d;text-align:right;">+4.2%</span>
+              </div>
+              <div class="pv-srow">
+                <span>Consumer &amp; Retail</span>
+                <div class="pv-strack"><div class="pv-sfill" style="width:54%;background:#15803d;"></div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;color:#15803d;text-align:right;">+2.1%</span>
+              </div>
+              <div class="pv-srow">
+                <span>Tech &amp; Telco</span>
+                <div class="pv-strack"><div class="pv-sfill" style="width:36%;background:#b91c1c;"></div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;color:#b91c1c;text-align:right;">-1.4%</span>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="project-row">
+        <!-- Project 3: Seminar Radar AI -->
+        <article class="showcase-card reveal">
           <div>
-            <h3 class="p-title">Seminar Radar AI</h3>
-            <p class="p-desc">Twice-daily Python + Gemini pipeline that tracks offline tech, fintech/IDX, and export events in Jabodetabek and sends deduplicated digests to Gmail.</p>
-            <div class="p-stack">Python · Gemini API · GitHub Actions · SMTP</div>
+            <div class="sc-meta">AI AUTOMATION · ZERO-SERVER PIPELINE</div>
+            <h3 class="sc-title">Seminar Radar AI</h3>
+            <p class="sc-desc">
+              Scheduled Python + Gemini 2.5 Flash radar scanning Luma, Meetup, AllEvents, and News RSS for offline Jabodetabek AI, IDX, and business events—filtering out webinars and spam before emailing Gmail twice daily.
+            </p>
+            <div class="sc-tags">
+              <span class="sc-tag">Python 3.12</span>
+              <span class="sc-tag">Gemini API</span>
+              <span class="sc-tag">GitHub Actions</span>
+              <span class="sc-tag">Gmail SMTP</span>
+            </div>
+            <div class="sc-links">
+              <a class="sc-btn" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Pipeline ↗</a>
+            </div>
           </div>
-          <div class="p-links">
-            <a class="link-pill" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">View Repo</a>
+
+          <div class="preview-stage pv-radar" aria-hidden="true">
+            <div class="pv-mail-head">
+              <span>Jabodetabek Offline Digest</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#6c6a64;">07:00 &amp; 18:00 WIB</span>
+            </div>
+            <div class="pv-mail-row">
+              <div>
+                <strong>ERIA × AI Salon Indonesia</strong>
+                <div class="pv-mail-sub">Sentral Senayan II · AI &amp; Networking</div>
+              </div>
+              <span class="pv-score">10/10</span>
+            </div>
+            <div class="pv-mail-row">
+              <div>
+                <strong>AI for Indonesia Hackathon</strong>
+                <div class="pv-mail-sub">BINUS JWC Senayan · Luma Verified</div>
+              </div>
+              <span class="pv-score">9/10</span>
+            </div>
+            <div class="pv-mail-row">
+              <div>
+                <strong>Indonesia Furniture Expo (IFEX)</strong>
+                <div class="pv-mail-sub">ICE BSD Tangerang · Export B2B</div>
+              </div>
+              <span class="pv-score">9/10</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <div class="meta-grid">
-      <div>
-        <div class="meta-k">Background</div>
-        <div class="meta-v">Founder (1-of-1 Custom Apparel) · B2B Export Trade · IDX Research</div>
+    <!-- Experience & Ventures -->
+    <section class="exp-section" id="experience">
+      <div class="sec-head">
+        <h2 class="sec-title">Experience &amp; Ventures</h2>
+        <span class="sec-note">Operations, business, and hands-on tech</span>
       </div>
-      <div>
-        <div class="meta-k">Technical Stack</div>
-        <div class="meta-v">Python, JavaScript, HTML/CSS, Gemini API, GitHub Actions</div>
+
+      <div class="exp-list">
+        <div class="exp-row reveal">
+          <div class="exp-date">Dec 2026 – Now</div>
+          <div>
+            <div class="exp-role">AI Automation &amp; Trade Tools Builder <span class="exp-org">· Self-Employed</span></div>
+            <p class="exp-desc">Shipping lightweight Python &amp; JS utilities for Indonesian export pricing, HS compliance, IDX macro tracking, and automated event curation.</p>
+          </div>
+        </div>
+
+        <div class="exp-row reveal">
+          <div class="exp-date">Aug 2025 – Now</div>
+          <div>
+            <div class="exp-role">Independent Clothing Business Owner <span class="exp-org">· Custom &amp; 1-of-1 Apparel</span></div>
+            <p class="exp-desc">Built two apparel lines (made-to-order custom &amp; 1-of-1 hand-painted pieces)—handling supplier sourcing, unit costing, organic social marketing, and partner operations.</p>
+          </div>
+        </div>
+
+        <div class="exp-row reveal">
+          <div class="exp-date">Mar 2026 – Now</div>
+          <div>
+            <div class="exp-role">F&amp;B Operations Crew <span class="exp-org">· Part-Time (Barista, Server &amp; Kitchen)</span></div>
+            <p class="exp-desc">Multi-role execution across front-of-house service, espresso bar, kitchen prep, and stewarding during peak-hour shifts.</p>
+          </div>
+        </div>
+
+        <div class="exp-row reveal">
+          <div class="exp-date">Jun 2024 – Now</div>
+          <div>
+            <div class="exp-role">Computer Laboratory Assistant <span class="exp-org">· Depok</span></div>
+            <p class="exp-desc">Hardware/software troubleshooting, lab readiness for classes, and asset/licensing documentation across student workstations.</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Closing Contact Band -->
+    <section class="closing reveal">
+      <div>
+        <h2>Open to hackathons, builder collabs, and trade talks.</h2>
+        <p>Based in Depok / Jakarta. Fastest reach via LinkedIn or email.</p>
+      </div>
+      <div class="closing-actions">
+        <button class="btn btn-light" id="footerCopyEmail" type="button">Copy Email</button>
+        <a class="btn btn-dark-outline" href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">Open Gmail ↗</a>
+        <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
 
     <footer>
-      <span>Raditya Virza · Jabodetabek, Indonesia</span>
-      <span><a href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">radityavirza2629@gmail.com</a></span>
+      <span>© 2026 Raditya Virza · Jabodetabek, Indonesia</span>
+      <span><a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a></span>
     </footer>
   </div>
-  <script>
-    const toggle = document.getElementById("contactToggle");
-    const strip = document.getElementById("contactStrip");
-    const copyBtn = document.getElementById("copyEmailBtn");
-    toggle.addEventListener("click", () => {
-      const open = strip.classList.toggle("open");
-      strip.setAttribute("aria-hidden", String(!open));
-    });
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("radityavirza2629@gmail.com");
-        copyBtn.textContent = "Copied";
-        setTimeout(() => (copyBtn.textContent = "Copy"), 1600);
-      } catch (_) {}
-    });
-  </script>
+
+  <script src="app.js"></script>
 </body>
 </html>
