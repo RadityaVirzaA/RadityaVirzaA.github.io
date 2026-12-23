@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raditya Virza — Founder &amp; Builder</title>
-  <meta name="description" content="Raditya Virza — Founder and builder in Jabodetabek shipping practical AI tools, Indonesian export utilities, and IDX market intelligence." />
+  <meta name="description" content="Raditya Virza — Founder and builder in Depok / Jakarta building practical AI tools, Indonesian export utilities, and IDX market intelligence." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,28 +21,29 @@
       </div>
       <nav class="nav">
         <a href="#work">Work</a>
+        <a href="#ventures">Ventures</a>
         <a href="#experience">Experience</a>
         <a href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="icon-pill" id="themeBtn" type="button" title="Switch theme">Dark</button>
-        <button class="icon-pill" id="cmdBtn" type="button" title="Quick actions (Ctrl+K)">⌘K</button>
+        <button class="icon-pill" id="themeBtn" type="button">Light</button>
+        <button class="icon-pill" id="cmdBtn" type="button">⌘K</button>
       </nav>
     </header>
 
-    <!-- Hero -->
+    <!-- Bold Editorial Hero -->
     <section class="hero">
       <div class="reveal in">
         <h1 class="hero-title">
           Building practical tools for <em>Indonesian trade</em>, markets, and AI workflows.
         </h1>
         <p class="hero-bio">
-          I’m Raditya—founder of an independent apparel venture, exploring B2B export trade, and shipping zero-server Python &amp; browser tools from Depok, Indonesia.
+          I’m Raditya—founder of an independent apparel venture, exploring B2B export trade, and shipping zero-server Python &amp; browser utilities from Depok, Indonesia.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-dark" href="#work">Try Live Tools</a>
-          <a class="btn btn-oat" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-oat" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn</a>
-          <button class="btn btn-oat" id="heroCopyEmail" type="button">Copy Email</button>
+          <a class="btn btn-accent" href="#work">Explore Work</a>
+          <a class="btn btn-ghost" href="https://github.com/RadityaVirzaA" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button class="btn btn-ghost" id="heroCopyEmail" type="button">Copy Email</button>
         </div>
       </div>
 
@@ -59,74 +60,36 @@
       </div>
     </section>
 
-    <!-- Bento Strip: Focus + Interactive Stack Filter -->
-    <section class="bento-strip reveal in" style="transition-delay: 140ms;">
-      <div class="bento-card">
-        <div class="bento-label">
-          <span>CURRENT FOCUS</span>
-          <span>2026</span>
-        </div>
-        <div class="focus-pills">
-          <div class="focus-cell">
-            <strong>Export Trade</strong>
-            <span>FOB/CIF &amp; HS 2022</span>
-          </div>
-          <div class="focus-cell">
-            <strong>IDX &amp; Macro</strong>
-            <span>Equities &amp; FX</span>
-          </div>
-          <div class="focus-cell">
-            <strong>Applied AI</strong>
-            <span>Python &amp; Gemini</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-label">
-          <span>FILTER WORK BY STACK</span>
-          <span id="stackStatus">All (3)</span>
-        </div>
-        <div class="stack-filter" id="stackFilter">
-          <button class="stack-chip active" data-skill="all">All</button>
-          <button class="stack-chip" data-skill="python">Python</button>
-          <button class="stack-chip" data-skill="javascript">JavaScript</button>
-          <button class="stack-chip" data-skill="gemini">Gemini API</button>
-          <button class="stack-chip" data-skill="actions">GitHub Actions</button>
-          <button class="stack-chip" data-skill="trade">Export Trade</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Project Showcase -->
+    <!-- Asymmetric Work Bento (1 Wide Featured + 2 Split) -->
     <section id="work">
       <div class="sec-head">
-        <h2 class="sec-title">Interactive Work</h2>
-        <span class="sec-note">Play with the live previews below or open the full apps</span>
+        <h2 class="sec-title">Selected Software &amp; Tools</h2>
+        <span class="sec-note">Interactive previews · Click Case Study for architecture &amp; decisions</span>
       </div>
 
-      <div class="showcase-list">
-        <!-- Project 1: Export Copilot ID (Live Interactive Calculator Sandbox) -->
-        <article class="showcase-card reveal" data-skills="javascript trade">
+      <div class="work-bento">
+        <!-- Wide Featured: Export Copilot ID -->
+        <article class="spot-card work-featured reveal">
           <div>
-            <div class="sc-meta">EXPORT TRADE · LIVE INTERACTIVE PREVIEW</div>
-            <h3 class="sc-title">Export Copilot ID</h3>
-            <p class="sc-desc">
+            <div class="w-meta">EXPORT TRADE · LIVE WEB APP</div>
+            <h3 class="w-title">Export Copilot ID</h3>
+            <p class="w-desc">
               Removes spreadsheet guesswork for Indonesian exporters—simulate EXW/FOB/CFR/CIF margins with live FX shock tests, search 5,613 HS 2022 codes, screen buyer fraud, and print PDF proforma quotes.
             </p>
-            <div class="sc-tags">
-              <span class="sc-tag">JavaScript</span>
-              <span class="sc-tag">Live FX API</span>
-              <span class="sc-tag">5,613 HS 2022</span>
-              <span class="sc-tag">Print PDF</span>
+            <div class="w-tags">
+              <span class="w-tag">JavaScript</span>
+              <span class="w-tag">Live FX API</span>
+              <span class="w-tag">5,613 HS 2022</span>
+              <span class="w-tag">Print PDF</span>
             </div>
-            <div class="sc-links">
-              <a class="sc-btn" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Open Full App ↗</a>
-              <a class="sc-ghost" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Source Code</a>
+            <div class="w-actions">
+              <a class="w-btn w-btn-primary" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Open App ↗</a>
+              <button class="w-btn" data-case="export" type="button">Case Study</button>
+              <a class="w-btn" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
 
-          <div class="sandbox sb-export">
+          <div class="sandbox">
             <div class="sb-head">
               <span class="sb-title">LIVE MARGIN SIMULATOR</span>
               <div class="seg-group" id="sbIncotermGroup">
@@ -137,19 +100,19 @@
             </div>
             <div class="sb-profit-row">
               <span class="sb-big" id="sbProfit">$5,745</span>
-              <span class="sb-margin-pill" id="sbMargin">22.0% margin</span>
+              <span class="sb-pill" id="sbMargin">22.0% margin</span>
             </div>
             <div class="sb-bar">
-              <div id="sbBarCogs" style="width:68%;background:#163300;"></div>
-              <div id="sbBarLog" style="width:10%;background:#4d7c0f;"></div>
-              <div id="sbBarProf" style="width:22%;background:#9fe870;"></div>
+              <div id="sbBarCogs" style="width:68%;background:var(--ink);"></div>
+              <div id="sbBarLog" style="width:10%;background:var(--muted);"></div>
+              <div id="sbBarProf" style="width:22%;background:var(--pos);"></div>
             </div>
-            <div class="sb-slider-row">
+            <div class="sb-slider">
               <span>Vol:</span>
               <input id="sbVolSlider" type="range" min="1" max="25" value="18" />
-              <strong id="sbVolLabel">18T</strong>
+              <strong id="sbVolLabel" style="color:var(--ink);">18T</strong>
             </div>
-            <div class="sb-foot-grid">
+            <div class="sb-foot">
               <div>REVENUE<strong id="sbRev">$26,100</strong></div>
               <div>BREAK-EVEN<strong id="sbBe">$1.13/kg</strong></div>
               <div>HS CODE<strong>4402.20</strong></div>
@@ -157,81 +120,114 @@
           </div>
         </article>
 
-        <!-- Project 2: IDX Macro & Commodity Brief (Live Data Widget) -->
-        <article class="showcase-card reveal" data-skills="python gemini actions javascript">
+        <!-- Split Left: IDX Macro & Commodity Brief -->
+        <article class="spot-card work-half reveal">
           <div>
-            <div class="sc-meta">FINTECH &amp; MARKETS · LIVE MARKET FEED</div>
-            <h3 class="sc-title">IDX Macro &amp; Commodity Brief</h3>
-            <p class="sc-desc">
-              Daily market terminal connecting IHSG, USD/IDR, and global commodities (Gold, Oil, Copper, Coffee) with multi-sector Indonesian equities, sector rotation bars, and slide-in 30D stock analytics.
+            <div class="w-meta">FINTECH &amp; MARKETS · AUTO-UPDATED</div>
+            <h3 class="w-title">IDX Macro &amp; Commodity Brief</h3>
+            <p class="w-desc">
+              Daily terminal connecting IHSG, USD/IDR, and global commodities with multi-sector Indonesian equities and 30D analytics.
             </p>
-            <div class="sc-tags">
-              <span class="sc-tag">Python</span>
-              <span class="sc-tag">Gemini 2.5 Flash</span>
-              <span class="sc-tag">GitHub Actions</span>
-              <span class="sc-tag">SVG Charts</span>
-            </div>
-            <div class="sc-links">
-              <a class="sc-btn" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open Full Dashboard ↗</a>
-              <a class="sc-ghost" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Source Code</a>
+            <div class="sandbox" style="margin-bottom:16px;">
+              <div class="sb-head">
+                <span class="sb-title" id="sbIdxStamp">LIVE FEED</span>
+                <div class="seg-group" id="sbIdxTabs">
+                  <button class="seg-btn active" data-view="macro" type="button">Macro</button>
+                  <button class="seg-btn" data-view="stocks" type="button">IDX</button>
+                </div>
+              </div>
+              <div class="idx-grid" id="sbIdxGrid"></div>
             </div>
           </div>
-
-          <div class="sandbox sb-idx">
-            <div class="sb-head">
-              <span class="sb-title" id="sbIdxStamp">LIVE MARKET SNAPSHOT</span>
-              <div class="seg-group" id="sbIdxTabs">
-                <button class="seg-btn active" data-view="macro" type="button">Macro</button>
-                <button class="seg-btn" data-view="stocks" type="button">IDX Movers</button>
-              </div>
-            </div>
-            <div class="idx-mini-grid" id="sbIdxGrid"></div>
+          <div class="w-actions">
+            <a class="w-btn w-btn-primary" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open Dashboard ↗</a>
+            <button class="w-btn" data-case="idx" type="button">Case Study</button>
+            <a class="w-btn" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <!-- Project 3: Seminar Radar AI (Interactive Filterable Digest) -->
-        <article class="showcase-card reveal" data-skills="python gemini actions trade">
+        <!-- Split Right: Seminar Radar AI -->
+        <article class="spot-card work-half reveal">
           <div>
-            <div class="sc-meta">AI AUTOMATION · ZERO-SERVER PIPELINE</div>
-            <h3 class="sc-title">Seminar Radar AI</h3>
-            <p class="sc-desc">
-              Scheduled Python + Gemini 2.5 Flash pipeline scanning Luma, Meetup, AllEvents, and News RSS for offline Jabodetabek AI, IDX, and export events—blocking webinars and spam before sending to Gmail.
+            <div class="w-meta">AI AUTOMATION · ZERO-SERVER PIPELINE</div>
+            <h3 class="w-title">Seminar Radar AI</h3>
+            <p class="w-desc">
+              Python + Gemini 2.5 Flash pipeline scanning Luma, Meetup, AllEvents &amp; News RSS for offline Jabodetabek events—sent to Gmail.
             </p>
-            <div class="sc-tags">
-              <span class="sc-tag">Python 3.12</span>
-              <span class="sc-tag">Gemini API</span>
-              <span class="sc-tag">GitHub Actions</span>
-              <span class="sc-tag">Gmail SMTP</span>
-            </div>
-            <div class="sc-links">
-              <a class="sc-btn" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Pipeline ↗</a>
+            <div class="sandbox" style="margin-bottom:16px;">
+              <div class="sb-head">
+                <span class="sb-title">JABODETABEK FEED</span>
+                <div class="seg-group" id="sbRadarTabs">
+                  <button class="seg-btn active" data-cat="all" type="button">All</button>
+                  <button class="seg-btn" data-cat="ai" type="button">AI</button>
+                  <button class="seg-btn" data-cat="export" type="button">Export</button>
+                </div>
+              </div>
+              <div id="sbRadarList"></div>
             </div>
           </div>
-
-          <div class="sandbox sb-radar">
-            <div class="sb-head">
-              <span class="sb-title">OFFLINE JABODETABEK FEED</span>
-              <div class="seg-group" id="sbRadarTabs">
-                <button class="seg-btn active" data-cat="all" type="button">All</button>
-                <button class="seg-btn" data-cat="ai" type="button">AI</button>
-                <button class="seg-btn" data-cat="export" type="button">Export</button>
-                <button class="seg-btn" data-cat="idx" type="button">IDX</button>
-              </div>
-            </div>
-            <div class="radar-list" id="sbRadarList"></div>
+          <div class="w-actions">
+            <a class="w-btn w-btn-primary" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Repo ↗</a>
+            <button class="w-btn" data-case="radar" type="button">Case Study</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Interactive Expandable Experience Timeline -->
-    <section class="exp-section" id="experience">
+    <!-- Beyond Code: Real Ventures & Craft (#3) -->
+    <section class="ventures-section" id="ventures">
       <div class="sec-head">
-        <h2 class="sec-title">Experience &amp; Ventures</h2>
-        <span class="sec-note">Click any role to expand details</span>
+        <h2 class="sec-title">Beyond Code — Real Ventures</h2>
+        <span class="sec-note">The real-world operations behind the software I build</span>
       </div>
 
-      <div class="exp-list" id="expList">
+      <div class="ventures-grid">
+        <article class="spot-card venture-card reveal">
+          <div class="venture-k">APPAREL VENTURE · AUG 2025 – PRESENT</div>
+          <h3 class="venture-title">Independent Custom &amp; 1-of-1 Hand-Painted Apparel</h3>
+          <p class="venture-desc">
+            Started with custom made-to-order client apparel—handling fabric sourcing, screen-printing vendors, and cost-per-order budgeting—then expanded into a 1-of-1 hand-painted custom apparel line targeting niche international buyers via organic Instagram &amp; TikTok.
+          </p>
+          <div class="venture-stats">
+            <div>
+              <div class="v-stat-k">Product Lines</div>
+              <div class="v-stat-v">Made-to-Order &amp; 1-of-1 Hand-Painted</div>
+            </div>
+            <div>
+              <div class="v-stat-k">Operating Model</div>
+              <div class="v-stat-v">Lean zero-inventory · Partner-run ops</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot-card venture-card reveal">
+          <div class="venture-k">TRADE &amp; MARKETS · ONGOING</div>
+          <h3 class="venture-title">Indonesian B2B Export &amp; Market Research</h3>
+          <p class="venture-desc">
+            Exploring Indonesian export commodities (charcoal briquettes, spices, furniture, apparel), supplier verification, Incoterms pricing, and IDX capital market analysis. Every software tool above was built to solve friction I hit directly here.
+          </p>
+          <div class="venture-stats">
+            <div>
+              <div class="v-stat-k">Focus</div>
+              <div class="v-stat-v">B2B Sourcing · HS &amp; Pricing</div>
+            </div>
+            <div>
+              <div class="v-stat-k">Base</div>
+              <div class="v-stat-v">Depok / Jakarta, ID</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="exp-section" id="experience">
+      <div class="sec-head">
+        <h2 class="sec-title">Experience</h2>
+        <span class="sec-note">Click any row to expand</span>
+      </div>
+
+      <div class="exp-list">
         <div class="exp-item open">
           <button class="exp-trigger" type="button">
             <span class="exp-date">Dec 2026 – Now</span>
@@ -239,10 +235,9 @@
             <span class="exp-plus">+</span>
           </button>
           <div class="exp-body">
-            Building lightweight Python pipelines and interactive browser utilities that solve real operational bottlenecks.
+            Shipping lightweight Python pipelines and interactive browser utilities for Indonesian trade, markets, and daily automation.
             <ul class="exp-bullets">
-              <li>Shipped Export Copilot ID (Incoterms 2020 calculator, 5,613 HS 2022 lookup, PDF proforma quotes).</li>
-              <li>Built automated GitHub Actions pipelines for daily IDX macro/commodity tracking and Jabodetabek event curation.</li>
+              <li>Built Export Copilot ID, IDX Macro &amp; Commodity Brief, and Seminar Radar AI with zero server hosting cost.</li>
             </ul>
           </div>
         </div>
@@ -250,15 +245,11 @@
         <div class="exp-item">
           <button class="exp-trigger" type="button">
             <span class="exp-date">Aug 2025 – Now</span>
-            <span class="exp-role">Independent Clothing Business Owner <span class="exp-org">· Custom &amp; 1-of-1 Apparel</span></span>
+            <span class="exp-role">Independent Clothing Business Owner <span class="exp-org">· Depok</span></span>
             <span class="exp-plus">+</span>
           </button>
           <div class="exp-body">
-            Founded and structured two independent apparel lines: custom made-to-order client production and 1-of-1 hand-painted pieces.
-            <ul class="exp-bullets">
-              <li>Managed supplier sourcing, screen-printing vendor QC, cost-per-order budgeting, and pricing margins.</li>
-              <li>Built organic Instagram/TikTok content workflows and handed day-to-day execution to an operating partner.</li>
-            </ul>
+            Managed vendor supply chain, client customization, unit costing, and organic social sales across two apparel lines.
           </div>
         </div>
 
@@ -269,10 +260,7 @@
             <span class="exp-plus">+</span>
           </button>
           <div class="exp-body">
-            Cross-functional hospitality execution across front-of-house service, espresso bar, kitchen prep, and stewarding.
-            <ul class="exp-bullets">
-              <li>Handled peak-hour order flow, inventory prep, and hygiene compliance across multiple stations.</li>
-            </ul>
+            Multi-station hospitality execution across front-of-house service, espresso bar, kitchen prep, and stewarding during peak hours.
           </div>
         </div>
 
@@ -283,25 +271,22 @@
             <span class="exp-plus">+</span>
           </button>
           <div class="exp-body">
-            Technical readiness, hardware/software troubleshooting, and facility documentation for student lab sessions.
-            <ul class="exp-bullets">
-              <li>Maintained workstation uptime and managed equipment lending &amp; licensing records.</li>
-            </ul>
+            Hardware/software troubleshooting, lab workstation readiness, and asset/licensing documentation for student sessions.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Timeless Closing Band (Long-Term) -->
+    <!-- Timeless Closing Band -->
     <section class="closing reveal">
       <div>
         <h2>Let’s build something useful together.</h2>
-        <p>Open to product collaborations, Indonesian export trade, and interesting technical projects.</p>
+        <p>Open to product collaborations, Indonesian export trade, and practical technical work.</p>
       </div>
       <div class="closing-actions">
-        <button class="btn btn-light" id="footerCopyEmail" type="button">Copy Email</button>
-        <a class="btn btn-dark-outline" href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">Open Gmail ↗</a>
-        <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button class="btn btn-accent" id="footerCopyEmail" type="button">Copy Email</button>
+        <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&to=radityavirza2629@gmail.com" target="_blank" rel="noopener">Open Gmail ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/radityavirza/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </section>
 
@@ -311,7 +296,11 @@
     </footer>
   </div>
 
-  <!-- Quick Command Palette (⌘K) -->
+  <!-- Case Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="csBackdrop"></div>
+  <aside class="drawer" id="csDrawer" aria-hidden="true"></aside>
+
+  <!-- Quick Command Palette -->
   <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
     <div class="cmd-box" role="dialog" aria-label="Quick navigation">
       <input class="cmd-input" id="cmdInput" type="text" placeholder="Type a command or destination..." autocomplete="off" />
