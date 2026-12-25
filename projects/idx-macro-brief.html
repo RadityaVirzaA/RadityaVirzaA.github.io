@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDX Macro &amp; Commodity Brief — Case Study &amp; Live Feed | Raditya Virza</title>
+  <meta name="description" content="IDX Macro & Commodity Brief: automated weekday GitHub Actions pipeline linking IHSG, USD/IDR, Gold, Oil, Copper, and Coffee to multi-sector Indonesian equities." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4b483' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='18' fill='none' stroke='%23d4b483' stroke-width='2'/%3E%3Cline x1='14' y1='32' x2='50' y2='32' stroke='%23d4b483' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>RADITYA VIRZA</strong>
+        <span class="brand-clock" id="jakartaClock">Depok, ID · WIB</span>
+      </span>
+    </a>
+
+    <nav class="top-nav" aria-label="Project pages navigation">
+      <a class="top-link" href="../index.html#overview" style="text-decoration:none;">Home</a>
+      <a class="top-link" href="export-copilot.html" style="text-decoration:none;">Export Copilot</a>
+      <a class="top-link active" href="idx-macro-brief.html" style="text-decoration:none;">IDX Macro</a>
+      <a class="top-link" href="seminar-radar.html" style="text-decoration:none;">Seminar Radar</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-pill" id="themeBtn" type="button" aria-label="Toggle light or dark gallery theme">Light</button>
+      <a class="cta-pill" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener" style="text-decoration:none;">Live Terminal ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html#idx">← Back to Portfolio</a>
+        <div class="section-kicker">Market Intelligence · Scheduled Python CI + Static Terminal</div>
+        <h1 class="project-page-title">IDX Macro &amp; Commodity Brief</h1>
+        <p class="section-lead">
+          A daily weekday market dashboard that bridges global commodities (Gold, Oil, Copper, Coffee) and USD/IDR directly to multi-sector Indonesian equities on Bursa Efek Indonesia (IDX).
+        </p>
+
+        <div class="stat-strip" style="max-width:680px;">
+          <div><span class="m-k">SYNC CADENCE</span><strong>Mon–Fri · 17:30 WIB</strong></div>
+          <div><span class="m-k">COVERAGE</span><strong>6 Macro + 11 IDX</strong></div>
+          <div><span class="m-k">AI SYNTHESIS</span><strong>Gemini 2.5 Flash</strong></div>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://radityavirzaa.github.io/idx-macro-brief/" target="_blank" rel="noopener">Open Full Terminal ↗</a>
+          <a class="btn" href="https://github.com/RadityaVirzaA/idx-macro-brief" target="_blank" rel="noopener">Inspect GitHub Repo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Market Terminal Directly on Page -->
+    <section class="project-main-section surface-band">
+      <div class="container">
+        <h2 class="sub-title">Live IDX &amp; Commodity Feed Sandbox</h2>
+        <div class="workbench-card">
+          <div class="panel-actions-bar">
+            <span class="eyebrow" id="idxSyncStamp" style="margin:0;">LIVE SNAPSHOT</span>
+            <div class="chip-group" id="idxTabGroup" role="group" aria-label="IDX market view">
+              <button class="chip-btn active" data-tab="macro" type="button">Macro &amp; Commodities</button>
+              <button class="chip-btn" data-tab="sectors" type="button">Sector Rotation (1M)</button>
+              <button class="chip-btn" data-tab="stocks" type="button">IDX Watchlist</button>
+            </div>
+          </div>
+          <div id="idxStageBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Functions -->
+    <section class="project-main-section">
+      <div class="container">
+        <h2 class="sub-title">Core Functions &amp; Why It Exists</h2>
+        <div class="spec-grid-3">
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 01 · MACRO LINKAGE</div>
+            <h3>Commodities Meet Equities</h3>
+            <p>Indonesian stocks react strongly to global commodity cycles and rupiah shifts. Pairing COMEX Gold, WTI Oil, Copper, and Coffee with IDX sectors lets readers spot cross-market drivers in seconds.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 02 · SECTOR VIEW</div>
+            <h3>Multi-Sector Rotation Bars</h3>
+            <p>Aggregates 1-month performance across Financials (BBCA, BBRI, BMRI), Energy &amp; Commodities (ANTM, ADRO, INCO), Consumer Retail (AMRT, ICBP), and Tech/Telco (TLKM, GOTO) instead of isolating one ticker.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 03 · DAILY BRIEF</div>
+            <h3>Automated Context Synthesis</h3>
+            <p>Pairs numeric series with Indonesian market RSS headlines to generate a concise end-of-day brief—complete with an interactive stock detail drawer in the full terminal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="project-main-section surface-band">
+      <div class="container">
+        <h2 class="sub-title">Zero-Server Pipeline &amp; Resilience</h2>
+        <div class="spec-grid-3">
+          <article class="clean-card">
+            <div class="eyebrow">STAGE 01 · CI COLLECTOR</div>
+            <h3>Scheduled Python Fetch</h3>
+            <p><code>fetch_market.py</code> runs every weekday after IDX market close (17:30 WIB) inside GitHub Actions, collecting 30-day Yahoo Finance price histories and Indonesian financial news feeds.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">STAGE 02 · STATIC JSON</div>
+            <h3>CORS-Free Delivery</h3>
+            <p>Committing pre-computed <code>market_data.json</code> back to the repo eliminates browser CORS blocks, protects API keys, and ensures every visitor loads data instantly from GitHub Pages CDN.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">STAGE 03 · FAILSAFE</div>
+            <h3>Deterministic Fallback</h3>
+            <p>If Gemini API quota is unavailable or rate-limited on any trading day, the pipeline automatically falls back to a clean quantitative summary so the dashboard never breaks.</p>
+          </article>
+        </div>
+
+        <div class="project-nav-bar">
+          <a class="btn" href="export-copilot.html">← Previous: Export Copilot ID</a>
+          <a class="btn btn-primary" href="seminar-radar.html">Next: Seminar Radar AI →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

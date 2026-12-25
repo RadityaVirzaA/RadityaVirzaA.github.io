@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Copilot ID — Case Study &amp; Live Calculator | Raditya Virza</title>
+  <meta name="description" content="Export Copilot ID: client-side Incoterms 2020 margin simulator, 5,613 official HS 2022 code search, buyer red-flag screener, and printable PDF proforma quotations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4b483' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='18' fill='none' stroke='%23d4b483' stroke-width='2'/%3E%3Cline x1='14' y1='32' x2='50' y2='32' stroke='%23d4b483' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>RADITYA VIRZA</strong>
+        <span class="brand-clock" id="jakartaClock">Depok, ID · WIB</span>
+      </span>
+    </a>
+
+    <nav class="top-nav" aria-label="Project pages navigation">
+      <a class="top-link" href="../index.html#overview" style="text-decoration:none;">Home</a>
+      <a class="top-link active" href="export-copilot.html" style="text-decoration:none;">Export Copilot</a>
+      <a class="top-link" href="idx-macro-brief.html" style="text-decoration:none;">IDX Macro</a>
+      <a class="top-link" href="seminar-radar.html" style="text-decoration:none;">Seminar Radar</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-pill" id="themeBtn" type="button" aria-label="Toggle light or dark gallery theme">Light</button>
+      <a class="cta-pill" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener" style="text-decoration:none;">Live App ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html#export">← Back to Portfolio</a>
+        <div class="section-kicker">Export Trade Tooling · Client-Side Web App</div>
+        <h1 class="project-page-title">Export Copilot ID</h1>
+        <p class="section-lead">
+          A privacy-first export quotation and compliance cockpit for Indonesian SME exporters—replacing fragile pricing spreadsheets with instant Incoterms 2020 margin simulation, 5,613 official HS 2022 lookup, buyer fraud checks, and PDF Proforma Invoices.
+        </p>
+
+        <div class="stat-strip" style="max-width:680px;">
+          <div><span class="m-k">HS DATABASE</span><strong>5,613 Codes</strong></div>
+          <div><span class="m-k">INCOTERMS</span><strong>EXW · FOB · CFR · CIF</strong></div>
+          <div><span class="m-k">HOSTING COST</span><strong>Rp 0 · Client-Side</strong></div>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://radityavirzaa.github.io/export-copilot-id/" target="_blank" rel="noopener">Launch Full Web App ↗</a>
+          <a class="btn" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">Inspect GitHub Repo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Calculator Directly on Page -->
+    <section class="project-main-section surface-band">
+      <div class="container">
+        <h2 class="sub-title">Interactive Landed-Cost &amp; HS 2022 Sandbox</h2>
+        <div class="workbench-card">
+          <div class="panel-actions-bar">
+            <div class="chip-group" id="exPresetGroup" role="group" aria-label="Commodity presets">
+              <button class="chip-btn active" data-preset="charcoal" type="button">Charcoal Briquettes</button>
+              <button class="chip-btn" data-preset="coffee" type="button">Arabica Coffee</button>
+              <button class="chip-btn" data-preset="teak" type="button">SVLK Teak Furniture</button>
+            </div>
+            <div class="chip-group" id="exTermGroup" role="group" aria-label="Incoterms 2020 basis">
+              <button class="chip-btn" data-term="EXW" type="button">EXW</button>
+              <button class="chip-btn active" data-term="FOB" type="button">FOB</button>
+              <button class="chip-btn" data-term="CFR" type="button">CFR</button>
+              <button class="chip-btn" data-term="CIF" type="button">CIF</button>
+            </div>
+          </div>
+
+          <div class="workbench-2col">
+            <div>
+              <div class="control-block">
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="exVolRange">Shipment Volume</label>
+                    <strong id="exVolText">18,000 kg (18T)</strong>
+                  </div>
+                  <input id="exVolRange" type="range" min="1" max="25" value="18" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="exFxRange">USD/IDR FX Shock Test</label>
+                    <strong id="exFxText">Rp 16,200 (+0.0%)</strong>
+                  </div>
+                  <input id="exFxRange" type="range" min="-4" max="4" step="0.5" value="0" />
+                </div>
+              </div>
+
+              <div class="hs-box" style="margin-bottom:0;">
+                <label class="eyebrow" for="exHsInput" style="display:block;">QUICK HS 2022 TESTER (INDONESIAN &amp; ENGLISH)</label>
+                <input class="field-input" id="exHsInput" type="text" placeholder="Try: kopi, arang, udang, nikel, rotan, pakaian..." />
+                <div class="hs-hits" id="exHsHits"></div>
+              </div>
+            </div>
+
+            <div class="lab-readout" style="margin-bottom:0;">
+              <div class="readout-top">
+                <div>
+                  <div class="eyebrow" id="exBasisLabel">NET PROFIT · FOB</div>
+                  <div class="mono-xl" id="exProfitUsd">$5,745</div>
+                  <div class="mono-sub" id="exProfitIdr">Rp 93,069,000</div>
+                </div>
+                <span class="pill-pos" id="exMarginPill">22.0% margin</span>
+              </div>
+              <div class="scale-bar" aria-hidden="true">
+                <div class="scale-seg seg-cogs" id="exBarCogs"></div>
+                <div class="scale-seg seg-log" id="exBarLog"></div>
+                <div class="scale-seg seg-prof" id="exBarProf"></div>
+              </div>
+              <div class="spatial-metrics">
+                <div><span class="m-k">REVENUE</span><strong id="exRev">$26,100</strong></div>
+                <div><span class="m-k">BREAK-EVEN</span><strong id="exBe">$1.13/kg</strong></div>
+                <div><span class="m-k">HS CODE</span><strong id="exHsBadge">4402.20</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Functions & Capabilities -->
+    <section class="project-main-section">
+      <div class="container">
+        <h2 class="sub-title">Core Functions Built for Real Exporters</h2>
+        <div class="spec-grid-3">
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 01 · PRICING</div>
+            <h3>Incoterms 2020 Cost Stack</h3>
+            <p>Calculates EXW factory price, FOB port clearance/trucking/stuffing, CFR ocean freight, and CIF marine insurance (110% insured value × 0.5%) plus bank LC charges so hidden costs never wipe out profit.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 02 · CLASSIFICATION</div>
+            <h3>5,613 Official HS 2022 Lookup</h3>
+            <p>Bundles the full 6-digit HS 2022 taxonomy locally with bilingual Indonesian keyword aliases (e.g., <em>arang</em>, <em>udang</em>, <em>cengkeh</em>) and surfaces required Indonesian export permits (SVLK, Phyto, BKIPM, MSDS).</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">FUNCTION 03 · RISK &amp; DOCS</div>
+            <h3>Buyer Screener &amp; PDF Quotes</h3>
+            <p>Screens incoming B2B buyer inquiries for common trade scams (unverified free-mail domains, risky payment terms, abnormal port requests) and outputs clean Proforma Quotations via <code>@media print</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Architecture & Trade-offs -->
+    <section class="project-main-section surface-band">
+      <div class="container">
+        <h2 class="sub-title">Architecture &amp; Key Engineering Trade-offs</h2>
+        <div class="spec-grid-3">
+          <article class="clean-card">
+            <div class="eyebrow">PRIVACY BY DESIGN</div>
+            <h3>Zero Backend Needed</h3>
+            <p>Export traders rarely upload supplier COGS and margin structures to third-party servers. Running all calculations purely in browser ES6 keeps sensitive unit economics 100% local on the user’s phone or laptop.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">LIVE FX RESILIENCE</div>
+            <h3>Live Rate + Instant Fallback</h3>
+            <p>Fetches live USD/IDR from <code>open.er-api.com</code> on load while retaining an editable manual FX rate and ±4% shock slider so exporters can still quote during weak connections.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">DEPLOYMENT</div>
+            <h3>Instant Static Hosting</h3>
+            <p>Zero build server, zero database maintenance, and instant cold-start performance on GitHub Pages—usable directly from mobile browsers during supplier or factory visits.</p>
+          </article>
+        </div>
+
+        <div class="project-nav-bar">
+          <a class="btn" href="../index.html#export">← Back to Portfolio</a>
+          <a class="btn btn-primary" href="idx-macro-brief.html">Next: IDX Macro &amp; Commodity Brief →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

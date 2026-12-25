@@ -1,14 +1,8 @@
-// Mix A + B Portfolio Controller
-// Procedural Three.js Architectural Stage + 3D Callout Projection + Spatial CSS 3D Cards + Interactive Lab Drawers
+// Separated Top-Bottom Architecture Controller
+// Zone 1: Sculpted Three.js Armillary + Monolith 3D Stage (pauses off-screen via IntersectionObserver)
+// Zone 2: Solid Surface + Option B 2.5D Layered Deck + Live Interactive Labs + Dedicated Project Pages
 
-const CHAPTERS = ["overview", "export", "idx", "radar", "ventures"];
-const CHAPTER_META = {
-  overview: { num: "01", label: "ARRIVAL · DEPOK, ID" },
-  export:   { num: "02", label: "EXPORT COPILOT ID" },
-  idx:      { num: "03", label: "IDX MACRO & COMMODITIES" },
-  radar:    { num: "04", label: "SEMINAR RADAR AI" },
-  ventures: { num: "05", label: "VENTURES & NOTES" },
-};
+const CHAPTERS = ["overview", "identity", "export", "idx", "radar", "ventures"];
 const LAB_META = {
   export:   { eyebrow: "LAB 01 · EXPORT TRADE TOOLING", title: "Export Copilot ID" },
   idx:      { eyebrow: "LAB 02 · MARKET INTELLIGENCE", title: "IDX Macro & Commodity Brief" },
@@ -18,9 +12,10 @@ const LAB_META = {
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const isHomePage = Boolean(document.getElementById("sceneCanvas"));
 
 let activeChapter = "overview";
-let scrollProgress = 0;
+let threeThemeSync = null;
 
 // =========================================================
 // 1. LIVE JAKARTA CLOCK
@@ -45,7 +40,6 @@ function updateClock() {
 // 2. THEME TOGGLE (WARM OBSIDIAN DARK <-> SUNLIT GALLERY LIGHT)
 // =========================================================
 const themeBtn = document.getElementById("themeBtn");
-let threeThemeSync = null;
 
 function applyTheme(theme) {
   const isLight = theme === "light";
@@ -71,7 +65,7 @@ themeBtn?.addEventListener("click", () => {
 });
 
 // =========================================================
-// 3. CHAPTER NAVIGATION, HASH NORMALIZATION & SCROLL HUD
+// 3. HOME CHAPTER NAVIGATION, HASH NORMALIZATION & RAIL SYNC
 // =========================================================
 function setActiveChapterUI(chapter, syncHash = false) {
   if (!CHAPTERS.includes(chapter)) chapter = "overview";
@@ -81,11 +75,7 @@ function setActiveChapterUI(chapter, syncHash = false) {
     btn.classList.toggle("active", btn.dataset.chapter === chapter);
   });
 
-  const meta = CHAPTER_META[chapter] || CHAPTER_META.overview;
-  const hudLabel = document.getElementById("hudChapterLabel");
-  if (hudLabel) hudLabel.textContent = `${meta.num} / 05 · ${meta.label}`;
-
-  if (syncHash && window.location.hash !== `#${chapter}`) {
+  if (syncHash && isHomePage && window.location.hash !== `#${chapter}`) {
     try { history.replaceState(null, "", `#${chapter}`); } catch (_) {}
   }
 }
@@ -99,75 +89,68 @@ function goToChapter(chapter, instant = false) {
   setActiveChapterUI(chapter, true);
 }
 
-document.querySelectorAll("[data-chapter]").forEach((btn) => {
-  btn.addEventListener("click", () => goToChapter(btn.dataset.chapter, false));
-});
-document.querySelectorAll("[data-chapter-link]").forEach((link) => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    goToChapter(link.dataset.chapterLink, false);
+if (isHomePage) {
+  document.querySelectorAll("[data-chapter]").forEach((btn) => {
+    btn.addEventListener("click", () => goToChapter(btn.dataset.chapter, false));
   });
-});
+  document.querySelectorAll("[data-chapter-link]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToChapter(link.dataset.chapterLink, false);
+    });
+  });
 
-// Normalize invalid hash (e.g. #overvie -> #overview) on load
-function handleInitialOrChangedHash(isInitial = false) {
-  const raw = (window.location.hash || "").replace("#", "").trim().toLowerCase();
-  if (!raw) {
-    setActiveChapterUI("overview", false);
-    return;
-  }
-  if (CHAPTERS.includes(raw)) {
-    if (isInitial) {
-      setActiveChapterUI(raw, false);
-      if (raw !== "overview") {
-        setTimeout(() => goToChapter(raw, true), 40);
+  function handleInitialOrChangedHash(isInitial = false) {
+    const raw = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+    if (!raw) {
+      setActiveChapterUI("overview", false);
+      return;
+    }
+    if (CHAPTERS.includes(raw)) {
+      if (isInitial) {
+        setActiveChapterUI(raw, false);
+        if (raw !== "overview") setTimeout(() => goToChapter(raw, true), 40);
+      } else {
+        goToChapter(raw, true);
       }
     } else {
-      goToChapter(raw, true);
+      try { history.replaceState(null, "", "#overview"); } catch (_) {}
+      setActiveChapterUI("overview", false);
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
-  } else {
-    // Normalize invalid hash cleanly to #overview
-    try { history.replaceState(null, "", "#overview"); } catch (_) {}
-    setActiveChapterUI("overview", false);
-    window.scrollTo({ top: 0, behavior: "auto" });
   }
-}
 
-window.addEventListener("hashchange", () => handleInitialOrChangedHash(false));
+  window.addEventListener("hashchange", () => handleInitialOrChangedHash(false));
 
-function updateScrollTelemetry() {
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  function updateScrollRail() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const prog = Math.min(1, Math.max(0.05, window.scrollY / maxScroll));
+    const railFill = document.getElementById("railProgress");
+    if (railFill) railFill.style.transform = `scaleY(${prog})`;
 
-  const hudFill = document.getElementById("hudProgressFill");
-  const railFill = document.getElementById("railProgress");
-  const clamped = Math.max(0.05, scrollProgress);
-  if (hudFill) hudFill.style.transform = `scaleX(${clamped})`;
-  if (railFill) railFill.style.transform = `scaleY(${clamped})`;
-
-  // Detect active chapter nearest to viewport center
-  const mid = window.innerHeight * 0.42;
-  let closest = activeChapter;
-  let bestDist = Infinity;
-  CHAPTERS.forEach((id) => {
-    const sec = document.getElementById(id);
-    if (!sec) return;
-    const rect = sec.getBoundingClientRect();
-    const dist = Math.abs(rect.top - mid * 0.35);
-    if (rect.top <= mid && rect.bottom >= 80 && dist < bestDist) {
-      bestDist = dist;
-      closest = id;
-    }
-  });
-  if (closest !== activeChapter) {
-    setActiveChapterUI(closest, true);
+    const probeY = window.innerHeight * 0.38;
+    let closest = activeChapter;
+    let bestDist = Infinity;
+    CHAPTERS.forEach((id) => {
+      const sec = document.getElementById(id);
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const dist = Math.abs(rect.top - probeY * 0.4);
+      if (rect.top <= probeY && rect.bottom >= 80 && dist < bestDist) {
+        bestDist = dist;
+        closest = id;
+      }
+    });
+    if (closest !== activeChapter) setActiveChapterUI(closest, true);
   }
-}
 
-window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+  window.addEventListener("scroll", updateScrollRail, { passive: true });
+  handleInitialOrChangedHash(true);
+  updateScrollRail();
+}
 
 // =========================================================
-// 4. COPY EMAIL (ZERO WIDTH SHIFT)
+// 4. COPY EMAIL (FIXED WIDTH — 0px LAYOUT SHIFT)
 // =========================================================
 function wireCopy(id) {
   const btn = document.getElementById(id);
@@ -187,20 +170,50 @@ wireCopy("heroCopyBtn");
 wireCopy("ventCopyBtn");
 
 // =========================================================
-// 5. OPTION B SPATIAL CSS 3D CARD TILT (FINE POINTER ONLY)
+// 5. OPTION B LAYERED 2.5D PERSPECTIVE DECK + CARD TILT
 // =========================================================
+const deckPlanes = Array.from(document.querySelectorAll(".deck-plane"));
+const deckPills = Array.from(document.querySelectorAll("[data-deck-select]"));
+
+function focusDeckLayer(frontIdx) {
+  if (!deckPlanes.length) return;
+  // Re-assign data-slot 0 (front), 1 (mid), 2 (back) cyclically
+  deckPlanes.forEach((plane) => {
+    const idx = parseInt(plane.dataset.deckIndex || "0", 10);
+    const slot = (idx - frontIdx + 3) % 3;
+    plane.setAttribute("data-slot", String(slot));
+    plane.classList.toggle("active-plane", slot === 0);
+  });
+  deckPills.forEach((pill) => {
+    const pIdx = parseInt(pill.dataset.deckSelect || "0", 10);
+    pill.classList.toggle("active", pIdx === frontIdx);
+  });
+}
+
+if (deckPlanes.length) {
+  focusDeckLayer(0);
+  deckPlanes.forEach((plane) => {
+    plane.addEventListener("click", () => {
+      focusDeckLayer(parseInt(plane.dataset.deckIndex || "0", 10));
+    });
+  });
+  deckPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      focusDeckLayer(parseInt(pill.dataset.deckSelect || "0", 10));
+    });
+  });
+}
+
 if (isFinePointer && !prefersReducedMotion) {
   document.querySelectorAll("[data-tilt-card]").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      const rotY = (-6 + nx * 10).toFixed(2);
-      const rotX = (2 - ny * 8).toFixed(2);
-      card.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg) translateZ(6px)`;
+      card.style.transform = `rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg) translateZ(4px)`;
     });
     card.addEventListener("pointerleave", () => {
-      card.style.transform = "rotateY(-6deg) rotateX(2deg) translateZ(0)";
+      card.style.transform = "rotateY(0deg) rotateX(0deg) translateZ(0)";
     });
   });
 }
@@ -227,15 +240,17 @@ function switchLabTab(tab) {
 }
 
 function openLab(tab = "export") {
+  if (!drawerBackdrop) return;
   switchLabTab(tab);
-  drawerBackdrop?.classList.add("open");
-  drawerBackdrop?.setAttribute("aria-hidden", "false");
+  drawerBackdrop.classList.add("open");
+  drawerBackdrop.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
 
 function closeLab() {
-  drawerBackdrop?.classList.remove("open");
-  drawerBackdrop?.setAttribute("aria-hidden", "true");
+  if (!drawerBackdrop) return;
+  drawerBackdrop.classList.remove("open");
+  drawerBackdrop.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
@@ -257,7 +272,7 @@ document.getElementById("topContactBtn")?.addEventListener("click", () => {
 });
 
 // =========================================================
-// 7. LAB 1 — EXPORT COPILOT ID SIMULATOR + HS 2022 TESTER
+// 7. EXPORT COPILOT ID SIMULATOR + HS 2022 TESTER (SHARED)
 // =========================================================
 const EXPORT_PRESETS = {
   charcoal: { hs: "4402.20", buyIdr: 17500, sellUsd: 1.45, inlandIdr: 6500000, docsIdr: 5200000, freightBase: 2400, defaultTons: 18 },
@@ -320,13 +335,15 @@ function updateExportWorkbench() {
   const base = Math.max(revUsd, totalCostUsd, 1);
   applyScaleBar("exBarCogs", "exBarLog", "exBarProf", cogsUsd / base, logUsd / base, Math.max(0, profitUsd) / base);
 
-  // Sync default Charcoal FOB preview card on Chapter 02
   if (exPresetKey === "charcoal" && exTerm === "FOB" && shockPct === 0) {
     set("prevExportUsd", profitStr);
     set("prevExportMargin", marginStr);
     set("prevExportRev", revStr);
     set("prevExportBe", beStr);
+    set("deckExportUsd", profitStr);
+    set("deckExportMargin", marginStr);
     applyScaleBar("prevBarCogs", "prevBarLog", "prevBarProf", cogsUsd / base, logUsd / base, Math.max(0, profitUsd) / base);
+    applyScaleBar("deckBarCogs", "deckBarLog", "deckBarProf", cogsUsd / base, logUsd / base, Math.max(0, profitUsd) / base);
   }
 }
 
@@ -337,8 +354,11 @@ async function syncSpotFx() {
       const d = await r.json();
       if (d?.rates?.IDR) {
         spotUsdIdr = Math.round(d.rates.IDR);
+        const fxLabel = `FX Rp ${spotUsdIdr.toLocaleString("id-ID")}`;
         const badge = document.getElementById("prevFxBadge");
-        if (badge) badge.textContent = `FX Rp ${spotUsdIdr.toLocaleString("id-ID")}`;
+        const deckBadge = document.getElementById("deckFxStamp");
+        if (badge) badge.textContent = fxLabel;
+        if (deckBadge) deckBadge.textContent = fxLabel;
         updateExportWorkbench();
       }
     }
@@ -392,7 +412,7 @@ function renderQuickHs(val = "") {
 document.getElementById("exHsInput")?.addEventListener("input", (e) => renderQuickHs(e.target.value));
 
 // =========================================================
-// 8. LAB 2 — IDX MACRO & COMMODITY BRIEF
+// 8. IDX MACRO & COMMODITY BRIEF (SHARED)
 // =========================================================
 let idxData = {
   updated_at_wib: "Live Feed",
@@ -415,11 +435,17 @@ let idxData = {
 };
 let idxActiveTab = "macro";
 
-function formatMacroCell(m) {
+function formatMacroCell(m, compact = false) {
   const cls = m.change_1d_pct >= 0 ? "color:var(--pos);" : "color:var(--neg);";
   const s = m.change_1d_pct >= 0 ? "+" : "";
   const pfx = m.unit === "IDR" ? "Rp " : (m.unit || "").startsWith("USD") ? "$" : "";
   const val = m.unit === "IDR" ? Math.round(m.price).toLocaleString("id-ID") : m.price.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  if (compact) {
+    return `<div class="deck-mini-cell">
+      <div class="k">${m.label.replace(" (IDX Composite)", "")}</div>
+      <div class="v">${pfx}${val}</div>
+    </div>`;
+  }
   return `<div class="mini-mk-cell">
     <div class="k">${m.label.replace(" (IDX Composite)", "")}</div>
     <div class="v">${pfx}${val}</div>
@@ -427,19 +453,18 @@ function formatMacroCell(m) {
   </div>`;
 }
 
-function renderIdxPreviewCard() {
-  const box = document.getElementById("prevIdxGrid");
-  if (!box) return;
-  box.innerHTML = (idxData.macro || []).slice(0, 4).map(formatMacroCell).join("");
-}
-
 function renderIdxStage() {
-  renderIdxPreviewCard();
+  const prevBox = document.getElementById("prevIdxGrid");
+  if (prevBox) prevBox.innerHTML = (idxData.macro || []).slice(0, 4).map((m) => formatMacroCell(m, false)).join("");
+
+  const deckBox = document.getElementById("deckIdxMini");
+  if (deckBox) deckBox.innerHTML = (idxData.macro || []).slice(0, 4).map((m) => formatMacroCell(m, true)).join("");
+
   const box = document.getElementById("idxStageBody");
   if (!box) return;
 
   if (idxActiveTab === "macro") {
-    box.innerHTML = `<div class="idx-grid">${(idxData.macro || []).slice(0, 6).map(formatMacroCell).join("")}</div>`;
+    box.innerHTML = `<div class="idx-grid">${(idxData.macro || []).slice(0, 6).map((m) => formatMacroCell(m, false)).join("")}</div>`;
     return;
   }
 
@@ -486,8 +511,10 @@ async function fetchLiveIdxData() {
         idxData = d;
         const stamp = document.getElementById("idxSyncStamp");
         const prevStamp = document.getElementById("prevIdxStamp");
+        const deckStamp = document.getElementById("deckIdxStamp");
         if (stamp) stamp.textContent = `SYNCED · ${d.updated_at_wib || "Live"}`;
         if (prevStamp) prevStamp.textContent = d.updated_at_wib || "SYNCED";
+        if (deckStamp) deckStamp.textContent = "SYNCED";
         renderIdxStage();
       }
     }
@@ -504,7 +531,7 @@ document.querySelectorAll("#idxTabGroup .chip-btn").forEach((btn) => {
 });
 
 // =========================================================
-// 9. LAB 3 — SEMINAR RADAR AI PIPELINE & FILTER
+// 9. SEMINAR RADAR AI PIPELINE & FILTER (SHARED)
 // =========================================================
 const PIPE_EXPLANATIONS = {
   collect: "Stage 01 — Pulls Luma Jakarta & Meetup physical events FIRST, then AllEvents Jabodetabek and Google News RSS. Deduplicates by normalized title so official registration links always beat third-party mirrors.",
@@ -557,7 +584,7 @@ document.querySelectorAll("#radarFilterGroup .chip-btn").forEach((btn) => {
 });
 
 // =========================================================
-// 10. LAB 4 — ACCESSIBLE EXPERIENCE LEDGER ACCORDION
+// 10. ACCESSIBLE EXPERIENCE LEDGER ACCORDION
 // =========================================================
 document.querySelectorAll(".exp-trigger").forEach((trigger) => {
   trigger.addEventListener("click", () => {
@@ -569,135 +596,133 @@ document.querySelectorAll(".exp-trigger").forEach((trigger) => {
 });
 
 // =========================================================
-// 11. COMMAND PALETTE (⌘K) — FULL KEYBOARD NAVIGATION (P0 FIX)
+// 11. COMMAND PALETTE (⌘K) — FULL KEYBOARD NAV
 // =========================================================
-const COMMANDS = [
-  { label: "01 · Arrival / Overview", hint: "Key 1", run: () => goToChapter("overview", true) },
-  { label: "02 · Export Copilot ID Chapter", hint: "Key 2", run: () => goToChapter("export", true) },
-  { label: "03 · IDX Macro Brief Chapter", hint: "Key 3", run: () => goToChapter("idx", true) },
-  { label: "04 · Seminar Radar AI Chapter", hint: "Key 4", run: () => goToChapter("radar", true) },
-  { label: "05 · Ventures & Contact Chapter", hint: "Key 5", run: () => goToChapter("ventures", true) },
-  { label: "Open Export Margin Calculator Lab", hint: "Drawer", run: () => openLab("export") },
-  { label: "Open IDX Market Terminal Lab", hint: "Drawer", run: () => openLab("idx") },
-  { label: "Open Seminar Radar Pipeline Lab", hint: "Drawer", run: () => openLab("radar") },
-  { label: "Open Ventures & Notes Dossier", hint: "Drawer", run: () => openLab("ventures") },
-  { label: "Copy Email Address", hint: "radityavirza2629@gmail.com", run: () => navigator.clipboard?.writeText("radityavirza2629@gmail.com") },
-  { label: "Toggle Dark / Light Gallery Theme", hint: "Theme", run: () => themeBtn?.click() },
-];
-
 const cmdBackdrop = document.getElementById("cmdBackdrop");
 const cmdInput = document.getElementById("cmdInput");
 const cmdList = document.getElementById("cmdList");
-let cmdFiltered = [...COMMANDS];
-let cmdSelectedIndex = 0;
 
-function updateCmdSelection() {
-  const buttons = cmdList?.querySelectorAll(".cmd-item") || [];
-  buttons.forEach((btn, i) => {
-    const isSel = i === cmdSelectedIndex;
-    btn.classList.toggle("selected", isSel);
-    btn.setAttribute("aria-selected", isSel ? "true" : "false");
-    if (isSel) btn.scrollIntoView({ block: "nearest" });
+if (cmdBackdrop && cmdInput && cmdList) {
+  const COMMANDS = [
+    { label: "01 · 3D Architectural Stage", hint: "Key 1", run: () => goToChapter("overview", true) },
+    { label: "02 · Overview & Spatial Deck", hint: "Key 2", run: () => goToChapter("identity", true) },
+    { label: "03 · Export Copilot ID Section", hint: "Key 3", run: () => goToChapter("export", true) },
+    { label: "04 · IDX Macro Brief Section", hint: "Key 4", run: () => goToChapter("idx", true) },
+    { label: "05 · Seminar Radar AI Section", hint: "Key 5", run: () => goToChapter("radar", true) },
+    { label: "06 · Ventures, Experience & Notes", hint: "Key 6", run: () => goToChapter("ventures", true) },
+    { label: "Page · Export Copilot ID Deep-Dive", hint: "Page", run: () => { window.location.href = "projects/export-copilot.html"; } },
+    { label: "Page · IDX Macro Brief Deep-Dive", hint: "Page", run: () => { window.location.href = "projects/idx-macro-brief.html"; } },
+    { label: "Page · Seminar Radar AI Deep-Dive", hint: "Page", run: () => { window.location.href = "projects/seminar-radar.html"; } },
+    { label: "Lab · Open Export Margin Calculator", hint: "Drawer", run: () => openLab("export") },
+    { label: "Lab · Open IDX Market Terminal", hint: "Drawer", run: () => openLab("idx") },
+    { label: "Lab · Open Seminar Radar Pipeline", hint: "Drawer", run: () => openLab("radar") },
+    { label: "Copy Email Address", hint: "radityavirza2629@gmail.com", run: () => navigator.clipboard?.writeText("radityavirza2629@gmail.com") },
+    { label: "Toggle Dark / Light Gallery Theme", hint: "Theme", run: () => themeBtn?.click() },
+  ];
+
+  let cmdFiltered = [...COMMANDS];
+  let cmdSelectedIndex = 0;
+
+  function updateCmdSelection() {
+    cmdList.querySelectorAll(".cmd-item").forEach((btn, i) => {
+      const isSel = i === cmdSelectedIndex;
+      btn.classList.toggle("selected", isSel);
+      btn.setAttribute("aria-selected", isSel ? "true" : "false");
+      if (isSel) btn.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function renderCommands(q = "") {
+    const low = q.trim().toLowerCase();
+    cmdFiltered = COMMANDS.filter((c) => !low || c.label.toLowerCase().includes(low) || c.hint.toLowerCase().includes(low));
+    cmdSelectedIndex = 0;
+    cmdList.innerHTML = cmdFiltered.length
+      ? cmdFiltered.map((c, i) =>
+          `<button class="cmd-item${i === 0 ? " selected" : ""}" role="option" aria-selected="${i === 0}" type="button"><span>${c.label}</span><span class="cmd-hint">${c.hint}</span></button>`
+        ).join("")
+      : `<div class="cmd-item" style="color:var(--muted);cursor:default;">No matching command</div>`;
+
+    cmdList.querySelectorAll(".cmd-item[role='option']").forEach((btn, i) => {
+      btn.addEventListener("mouseenter", () => { cmdSelectedIndex = i; updateCmdSelection(); });
+      btn.addEventListener("click", () => { cmdFiltered[i]?.run(); closeCmd(); });
+    });
+  }
+
+  function openCmd() {
+    cmdBackdrop.classList.add("open");
+    cmdBackdrop.setAttribute("aria-hidden", "false");
+    cmdInput.value = "";
+    renderCommands("");
+    cmdInput.focus();
+  }
+
+  function closeCmd() {
+    cmdBackdrop.classList.remove("open");
+    cmdBackdrop.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("topCmdBtn")?.addEventListener("click", openCmd);
+  cmdBackdrop.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
+  cmdInput.addEventListener("input", (e) => renderCommands(e.target.value));
+
+  document.addEventListener("keydown", (e) => {
+    const cmdOpen = cmdBackdrop.classList.contains("open");
+    const drawerOpen = drawerBackdrop?.classList.contains("open");
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      cmdOpen ? closeCmd() : openCmd();
+      return;
+    }
+
+    if (cmdOpen) {
+      if (e.key === "Escape") { e.preventDefault(); closeCmd(); return; }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (cmdFiltered.length) { cmdSelectedIndex = (cmdSelectedIndex + 1) % cmdFiltered.length; updateCmdSelection(); }
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (cmdFiltered.length) { cmdSelectedIndex = (cmdSelectedIndex - 1 + cmdFiltered.length) % cmdFiltered.length; updateCmdSelection(); }
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (cmdFiltered[cmdSelectedIndex]) { cmdFiltered[cmdSelectedIndex].run(); closeCmd(); }
+        return;
+      }
+      return;
+    }
+
+    if (drawerOpen && e.key === "Escape") {
+      e.preventDefault();
+      closeLab();
+      return;
+    }
+
+    const tag = (e.target?.tagName || "").toLowerCase();
+    const inInput = tag === "input" || tag === "textarea" || tag === "select";
+    if (!inInput && !drawerOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const idx = parseInt(e.key, 10);
+      if (idx >= 1 && idx <= CHAPTERS.length) {
+        goToChapter(CHAPTERS[idx - 1], true);
+      }
+    }
   });
 }
-
-function renderCommands(q = "") {
-  const low = q.trim().toLowerCase();
-  cmdFiltered = COMMANDS.filter((c) => !low || c.label.toLowerCase().includes(low) || c.hint.toLowerCase().includes(low));
-  cmdSelectedIndex = 0;
-  if (!cmdList) return;
-  cmdList.innerHTML = cmdFiltered.length
-    ? cmdFiltered.map((c, i) =>
-        `<button class="cmd-item${i === 0 ? " selected" : ""}" role="option" aria-selected="${i === 0}" type="button"><span>${c.label}</span><span class="cmd-hint">${c.hint}</span></button>`
-      ).join("")
-    : `<div class="cmd-item" style="color:var(--muted);cursor:default;">No matching command</div>`;
-
-  cmdList.querySelectorAll(".cmd-item[role='option']").forEach((btn, i) => {
-    btn.addEventListener("mouseenter", () => { cmdSelectedIndex = i; updateCmdSelection(); });
-    btn.addEventListener("click", () => { cmdFiltered[i]?.run(); closeCmd(); });
-  });
-}
-
-function openCmd() {
-  cmdBackdrop?.classList.add("open");
-  cmdBackdrop?.setAttribute("aria-hidden", "false");
-  if (cmdInput) cmdInput.value = "";
-  renderCommands("");
-  cmdInput?.focus();
-}
-
-function closeCmd() {
-  cmdBackdrop?.classList.remove("open");
-  cmdBackdrop?.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("topCmdBtn")?.addEventListener("click", openCmd);
-cmdBackdrop?.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
-cmdInput?.addEventListener("input", (e) => renderCommands(e.target.value));
-
-document.addEventListener("keydown", (e) => {
-  const cmdOpen = cmdBackdrop?.classList.contains("open");
-  const drawerOpen = drawerBackdrop?.classList.contains("open");
-
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-    e.preventDefault();
-    cmdOpen ? closeCmd() : openCmd();
-    return;
-  }
-
-  if (cmdOpen) {
-    if (e.key === "Escape") { e.preventDefault(); closeCmd(); return; }
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (cmdFiltered.length) {
-        cmdSelectedIndex = (cmdSelectedIndex + 1) % cmdFiltered.length;
-        updateCmdSelection();
-      }
-      return;
-    }
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (cmdFiltered.length) {
-        cmdSelectedIndex = (cmdSelectedIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
-        updateCmdSelection();
-      }
-      return;
-    }
-    if (e.key === "Enter") {
-      e.preventDefault();
-      if (cmdFiltered[cmdSelectedIndex]) {
-        cmdFiltered[cmdSelectedIndex].run();
-        closeCmd();
-      }
-      return;
-    }
-    return;
-  }
-
-  if (drawerOpen && e.key === "Escape") {
-    e.preventDefault();
-    closeLab();
-    return;
-  }
-
-  const tag = (e.target?.tagName || "").toLowerCase();
-  const inInput = tag === "input" || tag === "textarea" || tag === "select";
-  if (!inInput && !drawerOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
-    const idx = parseInt(e.key, 10);
-    if (idx >= 1 && idx <= 5) {
-      goToChapter(CHAPTERS[idx - 1], true);
-    }
-  }
-});
 
 // =========================================================
-// 12. OPTION A PROCEDURAL THREE.JS ARCHITECTURAL STAGE
+// 12. ZONE 1 SCULPTED THREE.JS ARCHITECTURAL STAGE (OPTION A)
+// Clean brass armillary rings + dark obsidian monoliths + smoked glass
+// Strictly scoped inside #overview hero & auto-paused off-screen
 // =========================================================
 function initThreeStage() {
-  const stageEl = document.getElementById("stage3d");
+  const heroSection = document.getElementById("overview");
+  const stageWrap = document.getElementById("stage3d");
   const canvas = document.getElementById("sceneCanvas");
-  if (!stageEl || !canvas || typeof window.THREE === "undefined") {
-    stageEl?.classList.add("no-webgl");
+  if (!heroSection || !stageWrap || !canvas || typeof window.THREE === "undefined") {
+    stageWrap?.classList.add("no-webgl");
     return;
   }
 
@@ -705,209 +730,258 @@ function initThreeStage() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (_) {
-    stageEl.classList.add("no-webgl");
+    stageWrap.classList.add("no-webgl");
     return;
   }
 
+  const getSize = () => ({
+    w: stageWrap.clientWidth || window.innerWidth,
+    h: stageWrap.clientHeight || window.innerHeight,
+  });
+
+  let { w, h } = getSize();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(w, h, false);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 60);
-  camera.position.set(1.2, 1.8, 7.6);
+  const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
+  camera.position.set(0, 1.55, 7.2);
 
-  // Studio Lights
+  // Studio Museum Lighting
   const ambientLight = new THREE.AmbientLight(0xf6efe2, 0.72);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffe7c2, 1.35);
-  keyLight.position.set(5, 8, 6);
+  const keyLight = new THREE.DirectionalLight(0xffe7c2, 1.5);
+  keyLight.position.set(5, 8.5, 6);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xd4b483, 1.5, 22);
-  rimLight.position.set(-4.5, 3.2, -3.5);
+  const rimLight = new THREE.PointLight(0xd4b483, 1.8, 22);
+  rimLight.position.set(-4.5, 3.4, -3.2);
   scene.add(rimLight);
 
-  // Architectural Sculpture Group (centered slightly left-of-right so it frames cleanly behind chapters)
+  const fillLight = new THREE.PointLight(0x9b8260, 0.9, 18);
+  fillLight.position.set(3.5, -1.8, 4.0);
+  scene.add(fillLight);
+
   const root = new THREE.Group();
-  root.position.set(0.35, -0.15, 0);
+  root.position.set(0, 0.15, 0);
   scene.add(root);
 
+  // Materials
   const brassMat = new THREE.MeshStandardMaterial({
     color: 0xd4b483,
-    metalness: 0.78,
-    roughness: 0.28,
+    metalness: 0.85,
+    roughness: 0.24,
   });
 
-  const wireMat = new THREE.LineBasicMaterial({
+  const stoneMat = new THREE.MeshStandardMaterial({
+    color: 0x1c1a17,
+    metalness: 0.15,
+    roughness: 0.72,
+  });
+
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0x2c2721,
+    metalness: 0.1,
+    roughness: 0.18,
+    transparent: true,
+    opacity: 0.56,
+  });
+
+  const edgeLineMat = new THREE.LineBasicMaterial({
     color: 0xd4b483,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.42,
   });
 
-  const slabMat = new THREE.MeshPhysicalMaterial({
-    color: 0x26221e,
-    metalness: 0.15,
-    roughness: 0.25,
-    transparent: true,
-    opacity: 0.62,
+  // 1) Sculpted Armillary Brass Sphere (Smooth Torus Rings — Zero Triangulated Wireframe)
+  const armillary = new THREE.Group();
+  armillary.position.set(-0.35, 0.38, 0.12);
+  root.add(armillary);
+
+  const rMain = 1.12;
+  // 3 Meridian rings
+  [0, Math.PI / 3, (2 * Math.PI) / 3].forEach((ang) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(rMain, 0.017, 14, 72), brassMat);
+    ring.rotation.y = ang;
+    armillary.add(ring);
+  });
+  // Equator + 2 Latitude rings
+  const eqRing = new THREE.Mesh(new THREE.TorusGeometry(rMain, 0.018, 14, 72), brassMat);
+  eqRing.rotation.x = Math.PI / 2;
+  armillary.add(eqRing);
+
+  [-0.55, 0.55].forEach((yOff) => {
+    const latR = Math.sqrt(Math.max(0.1, rMain * rMain - yOff * yOff));
+    const lat = new THREE.Mesh(new THREE.TorusGeometry(latR, 0.012, 12, 64), brassMat);
+    lat.rotation.x = Math.PI / 2;
+    lat.position.y = yOff;
+    armillary.add(lat);
   });
 
-  // 1) Central Brass Wireframe Trade Globe
-  const globeGroup = new THREE.Group();
-  globeGroup.position.set(-0.3, 0.45, 0.2);
-  root.add(globeGroup);
+  // Tilted outer orbital ring + axis spindle + brass center core
+  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.013, 12, 84), brassMat);
+  outerRing.rotation.set(Math.PI * 0.38, Math.PI * 0.18, 0);
+  armillary.add(outerRing);
 
-  const sphereWire = new THREE.LineSegments(
-    new THREE.WireframeGeometry(new THREE.SphereGeometry(1.18, 16, 12)),
-    wireMat
-  );
-  globeGroup.add(sphereWire);
+  const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 2.55, 14), brassMat);
+  spindle.rotation.z = 0.24;
+  armillary.add(spindle);
 
-  const coreDot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), brassMat);
-  globeGroup.add(coreDot);
+  const coreOrb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), brassMat);
+  armillary.add(coreOrb);
 
-  const eqRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.018, 12, 80), brassMat);
-  eqRing.rotation.x = Math.PI * 0.44;
-  globeGroup.add(eqRing);
-
-  const tiltRing = new THREE.Mesh(new THREE.TorusGeometry(1.26, 0.012, 12, 80), brassMat);
-  tiltRing.rotation.set(Math.PI * 0.22, Math.PI * 0.35, 0);
-  globeGroup.add(tiltRing);
-
-  // 2) Intersecting Architectural Smoked-Glass Monolith Slabs
-  const slabDefs = [
-    { size: [2.4, 0.14, 1.9], pos: [0, -0.95, 0], rot: [0, 0.22, 0] },
-    { size: [0.12, 2.35, 1.45], pos: [1.15, 0.25, -0.35], rot: [0, -0.26, 0] },
-    { size: [1.55, 0.1, 1.1], pos: [-0.95, -0.15, 0.55], rot: [0.06, 0.3, 0] },
-    { size: [0.1, 1.65, 1.2], pos: [0.4, -0.1, 1.05], rot: [0, 0.48, 0] },
+  // 2) Architectural Obsidian Stone Monoliths + Smoked Glass Panes + Brass Rails
+  const stoneBlocks = [
+    { size: [2.5, 0.2, 2.1], pos: [0.05, -0.98, 0], rot: [0, 0.35, 0] },
+    { size: [0.24, 2.55, 1.3], pos: [0.95, 0.22, -0.58], rot: [0, 0.35, 0] },
+    { size: [0.18, 1.85, 0.95], pos: [0.42, -0.15, 0.72], rot: [0, 0.35, 0] },
   ];
-
-  slabDefs.forEach((def) => {
-    const geom = new THREE.BoxGeometry(...def.size);
-    const mesh = new THREE.Mesh(geom, slabMat);
-    mesh.position.set(...def.pos);
-    mesh.rotation.set(...def.rot);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geom), wireMat);
-    mesh.add(edges);
+  stoneBlocks.forEach((b) => {
+    const geom = new THREE.BoxGeometry(...b.size);
+    const mesh = new THREE.Mesh(geom, stoneMat);
+    mesh.position.set(...b.pos);
+    mesh.rotation.set(...b.rot);
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom), edgeLineMat));
     root.add(mesh);
   });
 
-  // 3) Subtle Architectural Floor Grid
-  const gridHelper = new THREE.GridHelper(18, 28, 0x8f7754, 0x3b352d);
-  gridHelper.position.y = -1.65;
-  gridHelper.material.transparent = true;
-  gridHelper.material.opacity = 0.22;
-  scene.add(gridHelper);
+  const glassPanes = [
+    { size: [0.05, 1.65, 1.25], pos: [1.32, 0.18, 0.18], rot: [0, 0.35, 0] },
+    { size: [1.35, 0.05, 0.95], pos: [-1.05, -0.22, 0.52], rot: [0, 0.35, 0] },
+  ];
+  glassPanes.forEach((g) => {
+    const geom = new THREE.BoxGeometry(...g.size);
+    const mesh = new THREE.Mesh(geom, glassMat);
+    mesh.position.set(...g.pos);
+    mesh.rotation.set(...g.rot);
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom), edgeLineMat));
+    root.add(mesh);
+  });
 
-  // Dynamic Dark <-> Light Theme Re-Lighting
+  // Clean structural brass frame bars around the plinth
+  const barGeom = new THREE.BoxGeometry(2.05, 0.024, 0.024);
+  [-0.55, 0.55].forEach((zPos) => {
+    const bar = new THREE.Mesh(barGeom, brassMat);
+    bar.position.set(0.1, -0.62, zPos);
+    bar.rotation.y = 0.35;
+    root.add(bar);
+  });
+
+  // Subtle architectural base reflection disc (no harsh grid)
+  const floorDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(4.6, 64),
+    new THREE.MeshStandardMaterial({ color: 0x12110f, metalness: 0.4, roughness: 0.78, transparent: true, opacity: 0.85 })
+  );
+  floorDisc.rotation.x = -Math.PI / 2;
+  floorDisc.position.y = -1.25;
+  scene.add(floorDisc);
+
+  // Sync Dark <-> Light Studio Theme
   threeThemeSync = (isLight) => {
     if (isLight) {
       brassMat.color.setHex(0x8c6936);
-      wireMat.color.setHex(0x8c6936);
-      wireMat.opacity = 0.38;
-      slabMat.color.setHex(0xded6c8);
-      slabMat.opacity = 0.56;
+      stoneMat.color.setHex(0xd6cfc2);
+      glassMat.color.setHex(0xf4efe6);
+      glassMat.opacity = 0.62;
+      edgeLineMat.color.setHex(0x8c6936);
+      edgeLineMat.opacity = 0.36;
+      floorDisc.material.color.setHex(0xe2dbd0);
       ambientLight.intensity = 1.15;
-      keyLight.intensity = 1.5;
-      gridHelper.material.opacity = 0.16;
+      keyLight.intensity = 1.45;
     } else {
       brassMat.color.setHex(0xd4b483);
-      wireMat.color.setHex(0xd4b483);
-      wireMat.opacity = 0.45;
-      slabMat.color.setHex(0x26221e);
-      slabMat.opacity = 0.62;
+      stoneMat.color.setHex(0x1c1a17);
+      glassMat.color.setHex(0x2c2721);
+      glassMat.opacity = 0.56;
+      edgeLineMat.color.setHex(0xd4b483);
+      edgeLineMat.opacity = 0.42;
+      floorDisc.material.color.setHex(0x12110f);
       ambientLight.intensity = 0.72;
-      keyLight.intensity = 1.35;
-      gridHelper.material.opacity = 0.22;
+      keyLight.intensity = 1.5;
     }
   };
   threeThemeSync(document.documentElement.getAttribute("data-theme") === "light");
 
-  // 3D Anchor Points for Floating HUD Callouts
-  const calloutAnchors = {
-    export:   { el: document.querySelector('[data-callout="export"]'),   local: new THREE.Vector3(-1.35, 1.05, 0.45) },
-    idx:      { el: document.querySelector('[data-callout="idx"]'),      local: new THREE.Vector3(1.25, 0.9, -0.25) },
-    radar:    { el: document.querySelector('[data-callout="radar"]'),    local: new THREE.Vector3(0.65, -0.75, 1.15) },
-    ventures: { el: document.querySelector('[data-callout="ventures"]'), local: new THREE.Vector3(-1.15, -0.85, -0.45) },
-  };
+  // 3 Widely-Separated 3D Callout Anchors (left globe, right glass pane, lower right base)
+  const callouts = [
+    { el: document.querySelector('[data-callout="export"]'), local: new THREE.Vector3(-1.35, 0.95, 0.25), side: "left" },
+    { el: document.querySelector('[data-callout="idx"]'),    local: new THREE.Vector3(1.38, 0.72, 0.15),  side: "right" },
+    { el: document.querySelector('[data-callout="radar"]'),  local: new THREE.Vector3(1.1, -0.78, 0.58),  side: "right" },
+  ];
   const projVec = new THREE.Vector3();
 
-  // Camera Waypoints across the 5 Scroll Chapters
-  const waypoints = [
-    { pos: new THREE.Vector3(1.1, 1.5, 7.2),  look: new THREE.Vector3(0.2, 0.1, 0) },    // 01 Arrival
-    { pos: new THREE.Vector3(-2.6, 1.2, 6.2), look: new THREE.Vector3(-0.3, 0.35, 0.2) },// 02 Export
-    { pos: new THREE.Vector3(3.4, 1.7, 5.8),  look: new THREE.Vector3(0.8, 0.2, -0.2) }, // 03 IDX
-    { pos: new THREE.Vector3(1.6, -0.2, 6.6), look: new THREE.Vector3(0.2, -0.3, 0.5) }, // 04 Radar
-    { pos: new THREE.Vector3(-1.8, 2.3, 6.8), look: new THREE.Vector3(0.1, 0.0, 0) },    // 05 Ventures
-  ];
+  // Smooth Interactive Drag-to-Orbit + Gentle Pointer Parallax
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  let targetRotY = -0.22;
+  let targetRotX = 0.06;
+  let currRotY = targetRotY;
+  let currRotX = targetRotX;
 
-  const targetCamPos = new THREE.Vector3().copy(waypoints[0].pos);
-  const currentLook = new THREE.Vector3().copy(waypoints[0].look);
-  const targetLook = new THREE.Vector3().copy(waypoints[0].look);
-  let pointerX = 0;
-  let pointerY = 0;
-
-  if (isFinePointer && !prefersReducedMotion) {
-    window.addEventListener("pointermove", (e) => {
-      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-    }, { passive: true });
-  }
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    targetRotY += dx * 0.006;
+    targetRotX = Math.max(-0.35, Math.min(0.38, targetRotX + dy * 0.004));
+  });
+  const endDrag = () => { dragging = false; };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
 
   function updateCallouts() {
-    if (window.innerWidth <= 1020) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    Object.values(calloutAnchors).forEach(({ el, local }) => {
+    if (w <= 1020) return;
+    callouts.forEach(({ el, local, side }) => {
       if (!el) return;
       projVec.copy(local);
       root.localToWorld(projVec);
       projVec.project(camera);
 
-      const x = (projVec.x * 0.5 + 0.5) * w;
-      const y = (-projVec.y * 0.5 + 0.5) * h;
-      const inView = projVec.z < 1 && x > 40 && x < w - 180 && y > 84 && y < h - 84;
-      el.classList.toggle("visible", inView);
-      if (inView) {
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const px = (projVec.x * 0.5 + 0.5) * w;
+      const py = (-projVec.y * 0.5 + 0.5) * h;
+      const visible = projVec.z < 1 && px > 120 && px < w - 160 && py > 86 && py < h - 160;
+      el.classList.toggle("visible", visible);
+      if (visible) {
+        if (side === "left") {
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-100%, -50%)`;
+        } else {
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(0, -50%)`;
+        }
       }
     });
   }
 
+  let isHeroVisible = true;
   let rafId = null;
-  let clockT = 0;
+  let spinT = 0;
 
   function renderFrame() {
-    if (document.hidden) {
+    if (!isHeroVisible || document.hidden) {
       rafId = null;
       return;
     }
 
-    // Interpolate camera along scroll chapters
-    const scaled = scrollProgress * (waypoints.length - 1);
-    const idx = Math.min(waypoints.length - 2, Math.floor(scaled));
-    const frac = scaled - idx;
-
-    targetCamPos.lerpVectors(waypoints[idx].pos, waypoints[idx + 1].pos, frac);
-    targetCamPos.x += pointerX * 0.35;
-    targetCamPos.y -= pointerY * 0.22;
-
-    targetLook.lerpVectors(waypoints[idx].look, waypoints[idx + 1].look, frac);
-
-    if (prefersReducedMotion) {
-      camera.position.copy(targetCamPos);
-      currentLook.copy(targetLook);
-    } else {
-      camera.position.lerp(targetCamPos, 0.075);
-      currentLook.lerp(targetLook, 0.08);
-      clockT += 0.0045;
-      globeGroup.rotation.y = clockT;
-      eqRing.rotation.z = clockT * 0.6;
-      root.rotation.y = Math.sin(clockT * 0.35) * 0.08;
+    if (!prefersReducedMotion) {
+      if (!dragging) spinT += 0.0038;
+      armillary.rotation.y = spinT;
+      outerRing.rotation.z = spinT * 0.55;
+      currRotY += (targetRotY - currRotY) * 0.08;
+      currRotX += (targetRotX - currRotX) * 0.08;
+      root.rotation.y = currRotY;
+      root.rotation.x = currRotX;
     }
 
-    camera.lookAt(currentLook);
+    camera.lookAt(0, -0.05, 0);
     renderer.render(scene, camera);
     updateCallouts();
 
@@ -918,28 +992,34 @@ function initThreeStage() {
     }
   }
 
+  // Pause 3D GPU rendering automatically when scrolled past Zone 1
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      isHeroVisible = entries[0]?.isIntersecting ?? true;
+      if (isHeroVisible && !rafId) renderFrame();
+    }, { threshold: 0.04 });
+    io.observe(heroSection);
+  }
+
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !rafId) {
-      renderFrame();
-    }
+    if (!document.hidden && isHeroVisible && !rafId) renderFrame();
   });
 
   window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const s = getSize();
+    w = s.w;
+    h = s.h;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    if (prefersReducedMotion) renderFrame();
+    renderer.setSize(w, h, false);
+    if (prefersReducedMotion || !rafId) renderFrame();
   });
-
-  if (prefersReducedMotion) {
-    window.addEventListener("scroll", () => { renderFrame(); }, { passive: true });
-  }
 
   renderFrame();
 }
 
 // =========================================================
-// INIT
+// INIT (SHARED ACROSS HOME & PROJECT PAGES)
 // =========================================================
 updateClock();
 setInterval(updateClock, 30000);
@@ -950,6 +1030,4 @@ renderIdxStage();
 fetchLiveIdxData();
 renderPipeStep("collect");
 renderRadarStage("all");
-handleInitialOrChangedHash(true);
-updateScrollTelemetry();
-initThreeStage();
+if (isHomePage) initThreeStage();

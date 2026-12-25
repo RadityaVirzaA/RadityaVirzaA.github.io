@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminar Radar AI — Case Study &amp; Pipeline Inspector | Raditya Virza</title>
+  <meta name="description" content="Seminar Radar AI: zero-server Python + Gemini 2.5 Flash pipeline curating physical Jabodetabek AI, IDX, and export networking events twice daily to Gmail." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4b483' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='18' fill='none' stroke='%23d4b483' stroke-width='2'/%3E%3Cline x1='14' y1='32' x2='50' y2='32' stroke='%23d4b483' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>RADITYA VIRZA</strong>
+        <span class="brand-clock" id="jakartaClock">Depok, ID · WIB</span>
+      </span>
+    </a>
+
+    <nav class="top-nav" aria-label="Project pages navigation">
+      <a class="top-link" href="../index.html#overview" style="text-decoration:none;">Home</a>
+      <a class="top-link" href="export-copilot.html" style="text-decoration:none;">Export Copilot</a>
+      <a class="top-link" href="idx-macro-brief.html" style="text-decoration:none;">IDX Macro</a>
+      <a class="top-link active" href="seminar-radar.html" style="text-decoration:none;">Seminar Radar</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-pill" id="themeBtn" type="button" aria-label="Toggle light or dark gallery theme">Light</button>
+      <a class="cta-pill" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener" style="text-decoration:none;">GitHub Repo ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html#radar">← Back to Portfolio</a>
+        <div class="section-kicker">Scheduled AI Agent · Python + Gemini 2.5 Flash + Gmail SMTP</div>
+        <h1 class="project-page-title">Seminar Radar AI</h1>
+        <p class="section-lead">
+          An automated personal scout running twice daily on GitHub Actions to detect offline Jabodetabek seminars in AI, IDX capital markets, and export trade—delivering only verified, non-duplicate opportunities straight to Gmail.
+        </p>
+
+        <div class="stat-strip" style="max-width:680px;">
+          <div><span class="m-k">SCHEDULE</span><strong>2× Daily (Actions)</strong></div>
+          <div><span class="m-k">API BUDGET</span><strong>2 Calls / Day (&lt;1%)</strong></div>
+          <div><span class="m-k">FILTER MODE</span><strong>Offline Jabodetabek</strong></div>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://github.com/RadityaVirzaA/seminar-radar-ai" target="_blank" rel="noopener">Inspect Source Code ↗</a>
+          <a class="btn" href="../index.html#radar">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pipeline Inspector Directly on Page -->
+    <section class="project-main-section surface-band">
+      <div class="container">
+        <h2 class="sub-title">Interactive 4-Stage Pipeline &amp; Curated Sample Feed</h2>
+        <div class="workbench-card">
+          <div class="eyebrow">CLICK ANY STAGE TO INSPECT DECISION LOGIC</div>
+          <div class="pipe-steps" id="pipeSteps" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+            <button class="pipe-node active" data-step="collect" type="button">
+              <span>STAGE 01</span>
+              <strong>Official Collectors</strong>
+            </button>
+            <button class="pipe-node" data-step="prefilter" type="button">
+              <span>STAGE 02</span>
+              <strong>Offline &amp; Spam Guard</strong>
+            </button>
+            <button class="pipe-node" data-step="gemini" type="button">
+              <span>STAGE 03</span>
+              <strong>Single-Batch Gemini</strong>
+            </button>
+            <button class="pipe-node" data-step="digest" type="button">
+              <span>STAGE 04</span>
+              <strong>Dedupe &amp; Gmail SMTP</strong>
+            </button>
+          </div>
+          <div class="pipe-detail" id="pipeDetail" style="margin-bottom:22px;"></div>
+
+          <div class="panel-actions-bar">
+            <span class="eyebrow" style="margin:0;">SAMPLE CURATED JABODETABEK EVENTS</span>
+            <div class="chip-group" id="radarFilterGroup" role="group" aria-label="Filter curated events">
+              <button class="chip-btn active" data-cat="all" type="button">All</button>
+              <button class="chip-btn" data-cat="ai" type="button">AI &amp; Tech</button>
+              <button class="chip-btn" data-cat="export" type="button">Export &amp; Biz</button>
+              <button class="chip-btn" data-cat="idx" type="button">IDX &amp; Market</button>
+            </div>
+          </div>
+          <div id="radarStageList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Lessons & Design Decisions -->
+    <section class="project-main-section">
+      <div class="container">
+        <h2 class="sub-title">Real Problems Solved in Production</h2>
+        <div class="spec-grid-3">
+          <article class="clean-card">
+            <div class="eyebrow">LESSON 01 · SOURCE QUALITY</div>
+            <h3>Beating Mirror Aggregators</h3>
+            <p>Third-party event aggregators often mirror Luma listings without functioning registration forms or publish template pages filled with placeholder text. Official-first ordering ensures Luma &amp; Meetup always win deduplication.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">LESSON 02 · QUOTA DISCIPLINE</div>
+            <h3>Single-Batch JSON Scoring</h3>
+            <p>Instead of calling the LLM once per scraped link, pre-cleaned candidates (up to 45 items) are sent together in one structured JSON prompt—keeping total usage at 2 API requests/day inside Gemini Free Tier.</p>
+          </article>
+          <article class="clean-card">
+            <div class="eyebrow">LESSON 03 · ZERO SPAM</div>
+            <h3>Stateful Inbox Hygiene</h3>
+            <p><code>seen_events.json</code> hashes every emailed URL and auto-prunes records older than 60 days. On quiet days with zero new high-scoring events, the script stays completely silent.</p>
+          </article>
+        </div>
+
+        <div class="project-nav-bar">
+          <a class="btn" href="idx-macro-brief.html">← Previous: IDX Macro &amp; Commodity Brief</a>
+          <a class="btn btn-primary" href="../index.html#ventures">Explore Ventures &amp; Experience →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
